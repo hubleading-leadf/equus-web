@@ -1,0 +1,64 @@
+---
+interface Props { overlay?: boolean }
+const { overlay = false } = Astro.props;
+const nav = [
+  { href: '/sell-with-us', label: 'Sell With Us' },
+  { href: '/collection?category=property', label: 'Properties' },
+  { href: '/collection?category=yacht', label: 'Yachts' },
+  { href: '/investments', label: 'Investments' },
+  { href: '/contact', label: 'Contact' },
+];
+import Icon from './Icon.astro';
+---
+<header class:list={['site-header', { overlay }]} data-header>
+  <div class="container bar">
+    <a href="/" class="logo" aria-label="Equus Royal Collection – Home">
+      <img src="/images/brand/logo-wordmark.png" alt="Equus | The Royal Collection" width="300" height="100" />
+    </a>
+    <nav class="nav" aria-label="Main">
+      {nav.map((n) => (
+        <a href={n.href} data-nav>{n.label}</a>
+      ))}
+    </nav>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" data-menu-btn><Icon name="menu" size={22} /></button>
+  </div>
+  <div class="mobile-nav" data-mobile-nav hidden>
+    {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--black); color: var(--white); transition: background .3s; }
+  .site-header.overlay { position: fixed; left: 0; right: 0; background: transparent; }
+  .site-header.overlay.scrolled { background: rgba(0,0,0,.85); backdrop-filter: blur(10px); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo img { height: 30px; width: auto; }
+  .nav { display: flex; gap: 32px; font-size: 15px; }
+  .nav a { opacity: .85; transition: opacity .2s; position: relative; }
+  .nav a:hover, .nav a[aria-current] { opacity: 1; }
+  .nav a[aria-current]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: currentColor; }
+  .menu-btn { display: none; background: none; border: 0; color: inherit; padding: 8px; cursor: pointer; }
+  .mobile-nav { display: grid; padding: 8px var(--pad) 24px; background: var(--black); }
+  .mobile-nav[hidden] { display: none; }
+  .mobile-nav a { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 18px; }
+  @media (max-width: 860px) { .nav { display: none; } .menu-btn { display: block; } .logo img { height: 24px; } }
+</style>
+
+<script>
+  const h = document.querySelector('[data-header]') as HTMLElement;
+  const btn = document.querySelector('[data-menu-btn]') as HTMLButtonElement;
+  const mob = document.querySelector('[data-mobile-nav]') as HTMLElement;
+  // Highlight the current menu item (Properties vs Yachts share /collection)
+  const here = location.pathname.replace(/\/$/, '') + location.search;
+  document.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach((a) => {
+    const u = new URL(a.href); const p = u.pathname.replace(/\/$/, '');
+    const match = u.search ? here.startsWith(p) && location.search.includes(u.search.slice(1)) : location.pathname.startsWith(p);
+    if (match) a.setAttribute('aria-current', 'page');
+  });
+  const onScroll = () => h.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  btn.addEventListener('click', () => {
+    const open = mob.hidden; mob.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+    h.classList.toggle('scrolled', open || window.scrollY > 40);
+  });
+</script>

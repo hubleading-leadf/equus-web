@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import { settings } from '../lib/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer bg-black">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <p class="tagline">{settings.tagline}</p>
+        <div class="contact">
+          {settings.phone && <a href={`tel:${settings.phone}`} aria-label="Call us" class="sq"><Icon name="phone" size={18} /></a>}
+          {settings.email && <a href={`mailto:${settings.email}`} aria-label="Email us" class="sq"><Icon name="mail" size={18} /></a>}
+        </div>
+        <div class="social">
+          {settings.linkedin && <a href={settings.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener"><Icon name="linkedin" size={18} /></a>}
+          {settings.instagram && <a href={settings.instagram} aria-label="Instagram" target="_blank" rel="noopener"><Icon name="instagram" size={18} /></a>}
+          {settings.tiktok && <a href={settings.tiktok} aria-label="TikTok" target="_blank" rel="noopener"><Icon name="tiktok" size={18} /></a>}
+        </div>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <a href="/">Home</a><a href="/blog">Blogs</a><a href="/contact">Contact</a><a href="/about-us">About Us</a>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="/collection">Buy Properties</a><a href="/sell-with-us">Sell Properties</a><a href="/investments">Investments</a><a href="/about-us#team">Meet Our Agents</a>
+      </div>
+    </div>
+    <img class="mark" src="/images/brand/logo-horse.png" alt="Equus Royal Collection" width="300" height="200" loading="lazy" />
+    <div class="legal">
+      <div class="links"><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a></div>
+      <span>{settings.license}</span>
+    </div>
+    <p class="copy">© {year} <strong>Equus Royal Collection</strong></p>
+  </div>
+</footer>
+
+<style>
+  .footer { padding: 88px 0 28px; }
+  .cols { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; }
+  .tagline { font-family: var(--font-head); font-size: 24px; max-width: 16ch; line-height: 1.25; }
+  .contact { display: flex; gap: 10px; margin: 20px 0 18px; }
+  .sq { width: 40px; height: 40px; display: grid; place-items: center; background: var(--soft); color: var(--black); }
+  .social { display: flex; gap: 20px; padding-left: 10px; }
+  h4 { font-family: var(--font-body); font-size: 15px; font-weight: 600; margin-bottom: 18px; letter-spacing: 0; }
+  .cols > div:not(:first-child) { display: grid; align-content: start; gap: 14px; }
+  .cols > div:not(:first-child) a, .social a { color: rgba(255,255,255,.65); font-size: 15px; transition: color .2s; }
+  .cols > div:not(:first-child) a:hover, .social a:hover { color: #fff; }
+  .mark { width: 220px; height: auto; margin: 80px auto 70px; }
+  .legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: rgba(255,255,255,.65); padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.15); }
+  .legal .links { display: flex; gap: 16px; }
+  .copy { text-align: center; padding-top: 12px; font-size: 15px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr 1fr; } .cols > div:first-child { grid-column: 1 / -1; } }
+</style>

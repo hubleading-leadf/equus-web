@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Icon from '../components/Icon.astro';
+import PropertyCard from '../components/PropertyCard.astro';
+import Faq from '../components/Faq.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { getListings, getDestinations } from '../lib/site';
+const destinations = await getDestinations();
+const items = (await getListings()).filter((l) => l.data.status === 'investment' || l.data.category === 'investment');
+---
+<Base title="Investments" description="Investment opportunities in the world's most desirable markets.">
+  <section class="section">
+    <div class="container center">
+      <Eyebrow center>Investments</Eyebrow>
+      <h1 class="h1">Live Where Luxury Resides</h1>
+      <p class="lead">Discover exceptional communities and cities known for their lifestyle, character, social amenities and remarkable properties.</p>
+    </div>
+  </section>
+  <section class="container">
+    <div class="grid grid-4">
+      {destinations.map((d) => (
+        <a href={`/collection?destination=${d.id}`} class="dest reveal">
+          {d.data.image && <img src={d.data.image} alt={d.data.name} loading="lazy" />}
+          <span class="txt"><h3>{d.data.name}</h3>{d.data.tagline && <p>{d.data.tagline}</p>}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  {items.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <Eyebrow>Opportunities</Eyebrow>
+        <div class="section-head"><h2 class="h2">Current Investment Opportunities</h2><a href="/collection?status=investment" class="btn btn-dark">View All <Icon name="chev" size={12} /></a></div>
+        <div class="grid grid-3">{items.map((i) => <PropertyCard item={i} />)}</div>
+      </div>
+    </section>
+  )}
+  <Faq />
+  <CtaBanner />
+</Base>
+<style>
+  .center { text-align: center; display: grid; justify-items: center; gap: 18px; } .center .lead { max-width: 52ch; }
+  .dest { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: var(--radius); overflow: hidden; color: #fff; background: #222; }
+  .dest img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; } .dest:hover img { transform: scale(1.05); }
+  .dest::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.65), transparent 55%); }
+  .txt { position: absolute; left: 18px; right: 18px; bottom: 18px; z-index: 1; } .txt h3 { font-size: 28px; } .txt p { font-size: 14px; opacity: .85; margin-top: 6px; }
+</style>

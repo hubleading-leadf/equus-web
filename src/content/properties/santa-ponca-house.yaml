@@ -1,0 +1,88 @@
+title: Santa Ponça House
+published: true
+featured: true
+order: 1
+category: property
+status: for-sale
+propertyType: Luxury Apartment
+destination: null
+address: "456 The Strand #1203, Manhattan Beach, CA 90266"
+price: 4990000
+currency: EUR
+pricePeriod: ''
+bedrooms: 6
+bathrooms: 4
+size: 1,780 sqft
+specs:
+  - label: Lot Size
+    value: N/A
+  - label: Built In
+    value: '2022'
+  - label: Floors
+    value: '1'
+  - label: Garage
+    value: 2-Car
+  - label: Heating/Cooling
+    value: Central HVAC
+  - label: Property ID
+    value: NVX-1048
+cover: /images/properties/santa-ponca-house/01-exterior.webp
+gallery:
+  - /images/properties/santa-ponca-house/02-terrace.webp
+  - /images/properties/santa-ponca-house/03-living.webp
+  - /images/properties/santa-ponca-house/04-kitchen.webp
+  - /images/properties/santa-ponca-house/05-bedroom.webp
+  - /images/properties/santa-ponca-house/06-gallery.webp
+  - /images/properties/santa-ponca-house/07-gallery.webp
+  - /images/properties/santa-ponca-house/08-gallery.webp
+  - /images/properties/santa-ponca-house/09-gallery.webp
+  - /images/properties/santa-ponca-house/10-gallery.webp
+  - /images/properties/santa-ponca-house/11-gallery.webp
+  - /images/properties/santa-ponca-house/12-gallery.webp
+  - /images/properties/santa-ponca-house/13-gallery.webp
+  - /images/properties/santa-ponca-house/14-gallery.webp
+video: /video/santa-ponca-house.mp4
+floorPlan: /images/properties/santa-ponca-house/floor-plan.webp
+summary: A contemporary villa with pool and gardens, moments from the sea.
+description: |-
+  Marina Bay Apartment is a stylish Manhattan Beach rental designed for convenient coastal living. The residence offers a bright open layout, two comfortable bedrooms, and a clean modern finish palette. Its efficient floor plan makes it ideal for professionals, couples, or anyone seeking a low-maintenance home near the ocean.
+
+  Set within a desirable coastal setting, the apartment provides easy access to beach paths, restaurants, fitness studios, and everyday essentials. It delivers a refined rental experience without sacrificing comfort, privacy, or location.
+highlights:
+  - Luxury coastal apartment for rent
+  - Two bedrooms and two bathrooms
+  - Open living and dining layout
+  - Modern kitchen with quality appliances
+  - Secure parking for two vehicles
+  - Close to beach, dining, and local shops
+interiorFeatures:
+  - feature: Kitchen
+    details: Modern kitchen with stone counters and stainless appliances
+  - feature: Living Area
+    details: Open living room with natural light and flexible furniture layout
+  - feature: Bedrooms
+    details: Two comfortable bedrooms with closet storage
+  - feature: Bathrooms
+    details: Clean contemporary bathrooms with modern fixtures
+  - feature: Laundry
+    details: In-unit or building laundry access depending on final configuration
+  - feature: Climate
+    details: Central HVAC for year-round comfort
+exteriorFeatures:
+  - feature: Balcony
+    details: Private balcony or terrace-style outdoor space
+  - feature: Parking
+    details: 2-car assigned garage parking
+  - feature: Building
+    details: Secure residential building with controlled access
+  - feature: Location
+    details: Near Manhattan Beach coastal amenities
+  - feature: Common Areas
+    details: Shared entry and maintained building spaces
+  - feature: Walkability
+    details: Convenient access to beach, cafes, and neighborhood services
+additionalInfo: >-
+  Estimated HOA or building service fees are typically included in the owner's expenses unless otherwise stated in the lease.
+  Tenant may be responsible for utilities, renter's insurance, parking fees, and move-in charges. Lease terms, pet policy,
+  deposits, and application requirements should be verified before signing.
+mapQuery: Santa Ponça, Mallorca

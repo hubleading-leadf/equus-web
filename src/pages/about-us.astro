@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { getTeam, initials } from '../lib/site';
+const team = await getTeam();
+const stats = [['$450M+', 'Property Value Sold'], ['15+', 'Years of Experience'], ['65+', 'Luxury Properties Sold'], ['98%', 'Client Satisfaction Rate']];
+const values = [
+  ['Integrity First', 'We believe trust is earned through transparency, honesty, and consistent communication.'],
+  ['Client-Centered Service', "Every decision we make is guided by what's best for our clients and their long-term goals."],
+  ['Market Expertise', 'We stay informed, proactive, and strategic to help clients navigate changing market conditions.'],
+  ['Exceptional Results', "We're committed to delivering outcomes that exceed expectations and create lasting value."],
+];
+---
+<Base title="About Us">
+  <section class="section center">
+    <div class="container stack">
+      <Eyebrow center>About Us</Eyebrow>
+      <h1 class="h1">Luxury Real Estate.<br />Redefined by Trust and Taste.</h1>
+      <p class="lead">We help buyers, sellers, and investors navigate every move with confidence through local expertise, personalized service, and a commitment to exceptional results.</p>
+      <a href="/contact" class="btn btn-dark">Get in Touch <Icon name="chev" size={12} /></a>
+    </div>
+  </section>
+  <section class="banner"><img src="/images/site/about-equus.webp" alt="" /></section>
+
+  <section class="section">
+    <div class="container">
+      <Eyebrow>Our Story</Eyebrow>
+      <h2 class="story reveal">Equus Royal Collection began with a simple frustration — too many luxury homes were being sold the same way as ordinary ones. We set out to change that, building a team that treats every property, and every client, as the singular thing it is. Today, we represent some of the most distinguished homes in the region, guided by the same principle we started with: real estate done right, every time.</h2>
+      <div class="stats">{stats.map(([n, l]) => <div class="reveal"><strong>{n}</strong><span>{l}</span></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section bg-black">
+    <div class="container">
+      <Eyebrow>Our Values</Eyebrow>
+      <div class="section-head"><div><h2 class="h2">What We Stand For</h2><p class="lead">The principles that guide every client relationship and every transaction.</p></div></div>
+      <div class="grid grid-4">{values.map(([t, p], i) => <div class="val reveal"><span>0{i + 1}</span><h3>{t}</h3><p>{p}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section bg-cream" id="team">
+    <div class="container">
+      <Eyebrow>Meet the Team</Eyebrow>
+      <div class="section-head"><div><h2 class="h2">The People Behind Equus</h2><p class="lead">A team of specialists dedicated to making your next move feel effortless.</p></div></div>
+      <div class="grid grid-4">
+        {team.map((t) => (
+          <figure class="agent reveal">
+            <div class="ph">{t.data.photo ? <img src={t.data.photo} alt={t.data.name} loading="lazy" /> : <span>{initials(t.data.name)}</span>}</div>
+            <figcaption><small>{t.data.badge}</small><strong>{t.data.name}</strong><span>{t.data.role}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Faq />
+  <CtaBanner />
+</Base>
+<style>
+  .center { text-align: center; } .stack { display: grid; justify-items: center; gap: 20px; } .stack .lead { max-width: 56ch; }
+  .banner img { width: 100%; height: clamp(320px, 50vw, 640px); object-fit: cover; }
+  .story { font-size: clamp(24px, 2.6vw, 38px); line-height: 1.3; max-width: 40ch; margin: 24px 0 64px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; border-top: 1px solid var(--line); padding-top: 32px; }
+  .stats strong { display: block; font-family: var(--font-head); font-size: clamp(36px, 4vw, 56px); font-weight: 400; letter-spacing: -0.02em; }
+  .stats span { color: var(--muted); }
+  .val { border-top: 1px solid rgba(255,255,255,.2); padding-top: 20px; display: grid; gap: 10px; }
+  .val span { font-size: 13px; opacity: .6; } .val h3 { font-size: 22px; } .val p { color: rgba(255,255,255,.7); font-size: 15px; }
+  .agent { margin: 0; } .ph { aspect-ratio: 4 / 5; background: #eef0fb; display: grid; place-items: center; overflow: hidden; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+  .ph span { font-family: var(--font-head); font-size: 44px; color: #9a9aa6; font-weight: 600; }
+  figcaption { display: grid; margin-top: 12px; } figcaption small { font-size: 12px; text-transform: uppercase; color: var(--bronze); }
+  figcaption strong { font-family: Georgia, serif; font-weight: 400; font-size: 18px; } figcaption span { font-size: 14px; color: var(--muted); }
+  @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; } }
+</style>

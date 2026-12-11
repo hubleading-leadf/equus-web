@@ -1,0 +1,31 @@
+title: Yacht
+published: true
+featured: false
+order: 2
+category: yacht
+status: investment
+propertyType: Motor Yacht
+destination: null
+address: ''
+price: null
+currency: EUR
+pricePeriod: ''
+bedrooms: null
+bathrooms: null
+size: ''
+specs: []
+cover: /images/properties/yacht/cover.webp
+gallery:
+  - /images/properties/yacht/01.webp
+  - /images/properties/yacht/02.webp
+  - /images/properties/yacht/03.webp
+  - /images/properties/yacht/04.webp
+video: /video/sea.mp4
+floorPlan: null
+summary: Private yacht investment opportunity.
+description: ''
+highlights: []
+interiorFeatures: []
+exteriorFeatures: []
+additionalInfo: ''
+mapQuery: ''

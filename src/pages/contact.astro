@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Icon from '../components/Icon.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Faq from '../components/Faq.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { settings } from '../lib/site';
+---
+<Base title="Contact" description="Let's start the conversation. Buying, selling or investing, our team is here to help.">
+  <section class="section">
+    <div class="container two">
+      <div class="left">
+        <Eyebrow>Contact Us</Eyebrow>
+        <h1 class="h1">Let's Start the Conversation</h1>
+        <p class="lead">Whether you're buying, selling, investing, or simply exploring your options, our team is here to help.</p>
+        <ul class="direct">
+          {settings.phone && <li><Icon name="phone" size={18} /><a href={`tel:${settings.phone}`}>{settings.phone}</a></li>}
+          {settings.email && <li><Icon name="mail" size={18} /><a href={`mailto:${settings.email}`}>{settings.email}</a></li>}
+        </ul>
+      </div>
+      <div class="card">
+        <h2 class="h3">Send Us a Message</h2>
+        <p class="muted">Share your goals and a member of our team will get back to you shortly.</p>
+        <LeadForm formName="contact" submit="Send Message" fields={[
+          { name: 'name', label: 'Full Name', required: true },
+          { name: 'email', label: 'Email Address', type: 'email', required: true },
+          { name: 'phone', label: 'Phone Number', type: 'tel', required: true },
+          { name: 'inquiry', label: 'Inquiry Type', options: ['Buying a Property', 'Selling a Property', 'Yachts', 'Investment Opportunities', 'General Inquiry'] },
+          { name: 'message', label: 'Additional Message', textarea: true },
+        ]} />
+      </div>
+    </div>
+  </section>
+  <Faq />
+  <CtaBanner />
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .left { display: grid; gap: 20px; }
+  .direct { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 14px; font-size: 18px; }
+  .direct li { display: flex; gap: 12px; align-items: center; }
+  .card { background: #f7f7f7; padding: 32px; border-radius: var(--radius); }
+  .card .muted { color: var(--muted); margin: 8px 0 24px; }
+  .card :global(.field input), .card :global(.field select), .card :global(.field textarea) { background: #fff; }
+  @media (max-width: 960px) { .two { grid-template-columns: 1fr; gap: 32px; } }
+</style>

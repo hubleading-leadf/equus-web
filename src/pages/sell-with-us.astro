@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Icon from '../components/Icon.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Faq from '../components/Faq.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+const steps = [
+  ['Free Home Valuation', "We assess your property's market value at no cost."],
+  ['Strategy & Staging', 'We prepare your home to make a strong first impression.'],
+  ['Marketing & Listing', 'Professional photography and targeted promotion launch your listing.'],
+  ['Showings & Offers', 'We manage viewings and negotiate on your behalf.'],
+  ['Closing', 'We handle the details so you can focus on your next move.'],
+];
+const why = [
+  ['Strategic Pricing', 'Data-driven pricing designed to attract serious buyers quickly.'],
+  ['Premium Marketing', 'Professional photography, staging advice, and targeted exposure.'],
+  ['Network Reach', 'Access to qualified buyers, locally and internationally.'],
+  ['Dedicated Support', 'One agent guiding you through every stage of the sale.'],
+];
+const stats = [['32', 'Days average on market'], ['$450M+', 'Property value sold'], ['65+', 'Luxury properties sold'], ['98%', 'List-to-sale price ratio']];
+---
+<Base title="Sell With Us" description="Sell your property for what it's truly worth with a tailored strategy and premium marketing.">
+  <section class="hero">
+    <img src="/images/properties/santa-ponca-house/01-exterior.webp" alt="" />
+    <div class="container inner">
+      <Eyebrow>Sell With Us</Eyebrow>
+      <h1 class="h1">Sell Your Property for What It's Truly Worth</h1>
+      <p class="lead">A tailored selling plan, expert pricing and positioning, and a team that presents your home as the standout property it is.</p>
+      <a href="#valuation" class="btn btn-light">Get a Free Valuation <Icon name="chev" size={12} /></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Eyebrow>Our Selling Process</Eyebrow>
+      <div class="section-head"><div><h2 class="h2">A Clear Path to a Successful Sale</h2><p class="lead">A guided route from the first conversation to closing.</p></div><a href="#valuation" class="btn btn-dark">Fill the Valuation Form <Icon name="chev" size={12} /></a></div>
+      <ol class="steps">{steps.map(([t, p], i) => <li class="reveal"><span>{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{p}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section bg-cream">
+    <div class="container">
+      <Eyebrow>Why Sell With Us</Eyebrow>
+      <div class="section-head"><div><h2 class="h2">Why Sellers Choose Equus</h2><p class="lead">A proven process designed to maximize value and minimize stress.</p></div></div>
+      <div class="grid grid-4">{why.map(([t, p]) => <div class="why reveal"><Icon name="check" size={20} /><h3>{t}</h3><p>{p}</p></div>)}</div>
+      <div class="stats">{stats.map(([n, l]) => <div class="reveal"><strong>{n}</strong><span>{l}</span></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section" id="valuation">
+    <div class="container two">
+      <div>
+        <Eyebrow>Free Valuation</Eyebrow>
+        <h2 class="h2">What's Your Property Worth?</h2>
+        <p class="lead" style="margin-top:16px">Get a free, no-obligation valuation from one of our specialists. Our team will follow up with you personally.</p>
+      </div>
+      <LeadForm formName="valuation" submit="Get My Free Valuation" fields={[
+        { name: 'name', label: 'Full Name', required: true },
+        { name: 'email', label: 'Email Address', type: 'email', required: true },
+        { name: 'phone', label: 'Phone Number', type: 'tel', required: true },
+        { name: 'location', label: 'Property Location', required: true },
+        { name: 'propertyType', label: 'Property Type', options: ['Single Family Home', 'Multi-Family Home', 'Penthouse', 'Waterfront Estate', 'Condominium', 'Yacht', 'Others'] },
+        { name: 'message', label: 'Additional Message', textarea: true },
+      ]} />
+    </div>
+  </section>
+  <Faq />
+  <CtaBanner />
+</Base>
+<style>
+  .hero { position: relative; min-height: 78vh; display: grid; align-items: end; color: #fff; overflow: hidden; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.7), rgba(0,0,0,.1)); }
+  .inner { position: relative; z-index: 1; padding-bottom: 72px; display: grid; gap: 20px; justify-items: start; }
+  .inner h1 { max-width: 16ch; } .inner .lead { color: rgba(255,255,255,.85); }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+  .steps li { border-top: 1px solid var(--ink); padding-top: 18px; display: grid; gap: 10px; align-content: start; }
+  .steps span { font-size: 13px; color: var(--muted); } .steps h3 { font-size: 22px; } .steps p { color: var(--muted); font-size: 15px; }
+  .why { background: #fff; border-radius: var(--radius); padding: 24px; display: grid; gap: 10px; align-content: start; } .why h3 { font-size: 20px; } .why p { color: var(--muted); font-size: 15px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; }
+  .stats strong { display: block; font-family: var(--font-head); font-size: clamp(36px, 4vw, 56px); font-weight: 400; } .stats span { color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; gap: 32px; } .stats { grid-template-columns: 1fr 1fr; } }
+</style>
