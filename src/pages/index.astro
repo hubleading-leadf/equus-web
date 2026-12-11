@@ -4,6 +4,7 @@ import Eyebrow from '../components/Eyebrow.astro';
 import Icon from '../components/Icon.astro';
 import PropertyCard from '../components/PropertyCard.astro';
 import Faq from '../components/Faq.astro';
+import VideoReel from '../components/VideoReel.astro';
 import CtaBanner from '../components/CtaBanner.astro';
 import { getListings, getDestinations, getTeam, initials } from '../lib/site';
 const listings = await getListings();
@@ -43,9 +44,7 @@ const services = [
         </div>
         <a href="/about-us" class="btn btn-link">More About Equus <Icon name="chev" size={12} /></a>
       </div>
-      <div class="reel reveal">
-        <video src="/video/sea.mp4" autoplay muted loop playsinline preload="metadata"></video>
-      </div>
+      <VideoReel />
       <div class="services">
         {services.map((s) => (
           <a href={s.href} class="service reveal">

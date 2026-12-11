@@ -2,12 +2,15 @@ import { parse } from 'yaml';
 import { getCollection } from 'astro:content';
 import siteRaw from '../content/settings/site.yaml?raw';
 import faqRaw from '../content/settings/faq.yaml?raw';
+import reelsRaw from '../content/settings/reels.yaml?raw';
 
 export type Settings = {
   tagline: string; phone: string; email: string; license: string;
   linkedin?: string; instagram?: string; tiktok?: string; whatsapp?: string;
 };
 export const settings: Settings = parse(siteRaw);
+export const reels: { title?: string; video: string; poster?: string | null; link?: string }[] =
+  (parse(reelsRaw)?.items ?? []).filter((r: any) => r?.video);
 export const faq: { q: string; a: string }[] = parse(faqRaw)?.items ?? [];
 
 export const STATUS_LABEL: Record<string, string> = {

@@ -20,7 +20,7 @@ export default config({
       Catálogo: ['properties', 'destinations'],
       Equipo: ['team'],
       Blog: ['posts'],
-      Web: ['settings', 'faq'],
+      Web: ['reels', 'settings', 'faq'],
     },
   },
   collections: {
@@ -146,6 +146,22 @@ export default config({
     }),
   },
   singletons: {
+    reels: singleton({
+      label: 'Vídeos de la portada (carrusel)',
+      path: 'src/content/settings/reels',
+      format: { data: 'yaml' },
+      schema: {
+        items: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Título (opcional)' }),
+            video: fields.file({ label: 'Vídeo (.mp4, vertical 9:16, máx. ~20 MB)', directory: 'public/video/reels', publicPath: '/video/reels/' }),
+            poster: img('Imagen de portada (opcional)', 'reels'),
+            link: fields.text({ label: 'Enlace al pulsar (ej. /collection/santa-ponca-house)' }),
+          }),
+          { label: 'Vídeos (arrastra para cambiar el orden)', itemLabel: (p) => p.fields.title.value || 'Vídeo' },
+        ),
+      },
+    }),
     settings: singleton({
       label: 'Datos de contacto y redes',
       path: 'src/content/settings/site',
