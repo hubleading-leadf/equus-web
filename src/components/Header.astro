@@ -20,7 +20,7 @@ const nav = [
       <img src="/images/brand/logo-wordmark.png" alt="Equus | The Royal Collection" width="300" height="35" />
     </a>
     <nav class="nav" aria-label="Main">
-      {nav.map((n) => <a href={path(n.href, lang)} data-nav>{n.label}</a>)}
+      {nav.map((n, i) => <a href={path(n.href, lang)} data-nav class:list={[{ cta: i === 0 }]}>{n.label}</a>)}
     </nav>
     <div class="right">
       <details class="lang" data-lang-menu>
@@ -70,6 +70,11 @@ const nav = [
     .logo img { height: 22px; }
     .nav { order: 3; flex-basis: 100%; flex-wrap: wrap; overflow: visible; mask-image: none !important; column-gap: 14px; row-gap: 6px; padding: 6px 0 12px; }
   }
+  .nav { align-items: center; }
+  .nav a.cta { background: #fff; color: #000; opacity: 1; padding: 7px 14px; border-radius: 6px; font-weight: 500; transition: background .2s; }
+  .nav a.cta:hover { background: #e9e9e9; }
+  .nav a.cta[aria-current]::after { display: none; }
+  @media (max-width: 560px) { .nav a.cta { padding: 4px 10px; } }
 </style>
 
 <script>
