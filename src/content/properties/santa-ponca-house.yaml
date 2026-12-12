@@ -4,9 +4,9 @@ featured: true
 order: 1
 category: property
 status: for-sale
-propertyType: Luxury Apartment
+propertyType: Modern Villa
 destination: null
-address: "456 The Strand #1203, Manhattan Beach, CA 90266"
+address: "Santa Ponça, Mallorca"
 price: 4990000
 currency: EUR
 pricePeriod: ''
@@ -43,18 +43,18 @@ gallery:
   - /images/properties/santa-ponca-house/14-gallery.webp
 video: /video/santa-ponca-house.mp4
 floorPlan: /images/properties/santa-ponca-house/floor-plan.webp
-summary: A contemporary villa with pool and gardens, moments from the sea.
+summary: A contemporary villa above Santa Ponça with an infinity pool, mature gardens and sea views, five minutes by car from the port.
 description: |-
-  Marina Bay Apartment is a stylish Manhattan Beach rental designed for convenient coastal living. The residence offers a bright open layout, two comfortable bedrooms, and a clean modern finish palette. Its efficient floor plan makes it ideal for professionals, couples, or anyone seeking a low-maintenance home near the ocean.
+  Set on a quiet hillside in Santa Ponça, in the southwest of Mallorca, this villa is built around light and views. Floor-to-ceiling glass opens the living areas onto the terraces, the pool and the garden, with the Mediterranean on the horizon.
 
-  Set within a desirable coastal setting, the apartment provides easy access to beach paths, restaurants, fitness studios, and everyday essentials. It delivers a refined rental experience without sacrificing comfort, privacy, or location.
+  Inside: [n] bedrooms, [n] bathrooms and [m²] of living space, finished in natural stone and wood. The marina, golf courses and the beaches of the southwest are minutes away, and Palma airport is about 25 minutes by car.
 highlights:
-  - Luxury coastal apartment for rent
-  - Two bedrooms and two bathrooms
-  - Open living and dining layout
-  - Modern kitchen with quality appliances
-  - Secure parking for two vehicles
-  - Close to beach, dining, and local shops
+  - Infinity pool with sea views
+  - Floor-to-ceiling glazing
+  - Landscaped garden with mature palms
+  - Solar panels
+  - 5 minutes to the port
+  - 25 minutes to Palma airport
 interiorFeatures:
   - feature: Kitchen
     details: Modern kitchen with stone counters and stainless appliances
@@ -74,15 +74,74 @@ exteriorFeatures:
   - feature: Parking
     details: 2-car assigned garage parking
   - feature: Building
-    details: Secure residential building with controlled access
+    details: Private, gated plot
   - feature: Location
-    details: Near Manhattan Beach coastal amenities
+    details: Minutes from the marina, golf courses and beaches of the southwest
   - feature: Common Areas
     details: Shared entry and maintained building spaces
   - feature: Walkability
     details: Convenient access to beach, cafes, and neighborhood services
 additionalInfo: >-
-  Estimated HOA or building service fees are typically included in the owner's expenses unless otherwise stated in the lease.
-  Tenant may be responsible for utilities, renter's insurance, parking fees, and move-in charges. Lease terms, pet policy,
-  deposits, and application requirements should be verified before signing.
+  Purchase taxes, notary fees and community costs: [to be confirmed].
 mapQuery: Santa Ponça, Mallorca
+i18n:
+  es:
+    address: Santa Ponça, Mallorca
+    summary: Villa contemporánea sobre Santa Ponça con piscina infinita, jardín maduro y vistas al mar, a cinco minutos en coche del puerto.
+    description: |-
+      En una ladera tranquila de Santa Ponça, al suroeste de Mallorca, esta villa gira en torno a la luz y las vistas. Los ventanales de suelo a techo abren el salón a las terrazas, la piscina y el jardín, con el Mediterráneo al fondo.
+
+      Dentro: [n] dormitorios, [n] baños y [m²] construidos, con acabados en piedra natural y madera. El puerto deportivo, los campos de golf y las playas del suroeste están a pocos minutos, y el aeropuerto de Palma a unos 25 minutos en coche.
+    highlights:
+      - Piscina infinita con vistas al mar
+      - Ventanales de suelo a techo
+      - Jardín paisajístico con palmeras maduras
+      - Placas solares
+      - A 5 minutos del puerto
+      - A 25 minutos del aeropuerto de Palma
+    additionalInfo: 'Impuestos de compra, notaría y gastos de comunidad: [por confirmar].'
+  de:
+    address: Santa Ponça, Mallorca
+    summary: Eine moderne Villa oberhalb von Santa Ponça mit Infinity-Pool, eingewachsenem Garten und Meerblick, fünf Autominuten vom Hafen.
+    description: |-
+      An einem ruhigen Hang in Santa Ponça, im Südwesten Mallorcas, ist diese Villa ganz auf Licht und Ausblick ausgerichtet. Raumhohe Verglasung öffnet die Wohnbereiche zu den Terrassen, dem Pool und dem Garten, mit dem Mittelmeer am Horizont.
+
+      Innen: [n] Schlafzimmer, [n] Bäder und [m²] Wohnfläche, ausgestattet mit Naturstein und Holz. Yachthafen, Golfplätze und die Strände des Südwestens sind in wenigen Minuten erreichbar, der Flughafen Palma in etwa 25 Autominuten.
+    highlights:
+      - Infinity-Pool mit Meerblick
+      - Raumhohe Verglasung
+      - Angelegter Garten mit alten Palmen
+      - Solaranlage
+      - 5 Minuten zum Hafen
+      - 25 Minuten zum Flughafen Palma
+    additionalInfo: 'Grunderwerbsteuer, Notarkosten und Gemeinschaftskosten: [noch zu bestätigen].'
+  zh:
+    address: 马略卡岛 圣蓬萨
+    summary: 位于圣蓬萨山坡上的现代别墅，拥有无边泳池、成熟花园和海景，驾车五分钟即达港口。
+    description: |-
+      这栋别墅坐落于马略卡岛西南部圣蓬萨一处宁静的山坡上，整体围绕光线与景观而设计。落地玻璃将起居空间延伸至露台、泳池和花园，远处便是地中海。
+
+      室内：[n] 间卧室、[n] 间浴室，建筑面积 [m²]，采用天然石材与木材装饰。游艇码头、高尔夫球场和西南部海滩仅数分钟之遥，驾车约 25 分钟可达帕尔马机场。
+    highlights:
+      - 海景无边泳池
+      - 落地玻璃窗
+      - 种有成年棕榈树的景观花园
+      - 太阳能板
+      - 距港口 5 分钟
+      - 距帕尔马机场 25 分钟
+    additionalInfo: '购房税费、公证费及社区费用：[待确认]。'
+  ar:
+    address: سانتا بونسا، مايوركا
+    summary: فيلا عصرية فوق سانتا بونسا مع مسبح لا متناهٍ وحديقة ناضجة وإطلالات على البحر، على بعد خمس دقائق بالسيارة من الميناء.
+    description: |-
+      على تلة هادئة في سانتا بونسا، جنوب غرب مايوركا، صُممت هذه الفيلا حول الضوء والإطلالات. تفتح الواجهات الزجاجية الممتدة من الأرض إلى السقف مناطق المعيشة على الشرفات والمسبح والحديقة، والبحر المتوسط في الأفق.
+
+      في الداخل: [n] غرف نوم، و[n] حمامات، و[m²] من المساحة المبنية، بتشطيبات من الحجر الطبيعي والخشب. المرسى وملاعب الغولف وشواطئ الجنوب الغربي على بعد دقائق، ومطار بالما على بعد نحو 25 دقيقة بالسيارة.
+    highlights:
+      - مسبح لا متناهٍ بإطلالة على البحر
+      - واجهات زجاجية من الأرض إلى السقف
+      - حديقة منسقة بأشجار نخيل ناضجة
+      - ألواح شمسية
+      - 5 دقائق إلى الميناء
+      - 25 دقيقة إلى مطار بالما
+    additionalInfo: 'ضرائب الشراء ورسوم كاتب العدل ومصاريف المجتمع السكني: [قيد التأكيد].'

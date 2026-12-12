@@ -12,7 +12,9 @@ const t = useT(lang);
 const L = (p: string) => path(p, lang);
 
 const team = await getTeam();
-const stats = [['$450M+', t('about.st1')], ['15+', t('about.st2')], ['65+', t('about.st3')], ['98%', t('about.st4')]];
+// Template figures hidden until Esteban confirms real ones. To show them again, fill in [value, label] pairs, e.g.
+// [['$450M+', t('about.st1')], ['15+', t('about.st2')], ['65+', t('about.st3')], ['98%', t('about.st4')]];
+const stats: [string, string][] = [];
 const values = [1, 2, 3, 4].map((i) => [t(`about.v${i}t` as any), t(`about.v${i}d` as any)]);
 ---
 <Base title={t('nav.about')} description={t('about.lead')}>
@@ -30,7 +32,7 @@ const values = [1, 2, 3, 4].map((i) => [t(`about.v${i}t` as any), t(`about.v${i}
     <div class="container">
       <Eyebrow>{t('about.storyEyebrow')}</Eyebrow>
       <h2 class="story reveal">{t('about.story')}</h2>
-      <div class="stats">{stats.map(([n, l]) => <div class="reveal"><strong>{n}</strong><span>{l}</span></div>)}</div>
+      {stats.length > 0 && <div class="stats">{stats.map(([n, l]) => <div class="reveal"><strong>{n}</strong><span>{l}</span></div>)}</div>}
     </div>
   </section>
 
