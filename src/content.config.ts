@@ -36,19 +36,20 @@ const properties = defineCollection({
     exteriorFeatures: z.array(feature).default([]),
     additionalInfo: str,
     mapQuery: str,
+    i18n: z.any().optional(),
   }),
 });
 
 const destinations = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/destinations' }),
-  schema: z.object({ name: z.string(), order: z.number().default(10), tagline: str, image: z.string().nullish() }),
+  schema: z.object({ name: z.string(), order: z.number().default(10), tagline: str, image: z.string().nullish(), i18n: z.any().optional() }),
 });
 
 const team = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/team' }),
   schema: z.object({
     name: z.string(), order: z.number().default(10), badge: str, role: str,
-    photo: z.string().nullish(), visible: z.boolean().default(true),
+    photo: z.string().nullish(), visible: z.boolean().default(true), i18n: z.any().optional(),
   }),
 });
 

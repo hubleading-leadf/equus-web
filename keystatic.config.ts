@@ -9,6 +9,21 @@ const storage =
     ? ({ kind: 'github', repo: import.meta.env.PUBLIC_KEYSTATIC_GITHUB_REPO } as const)
     : ({ kind: 'local' } as const);
 
+const LANGS = [
+  ['es', 'Español'], ['de', 'Deutsch'], ['zh', '中文 (chino)'], ['ar', 'العربية (árabe)'],
+] as const;
+/** Adds a "Traducciones" block with one sub-form per language. Empty = English is shown. */
+const translations = (make: () => Record<string, any>) =>
+  fields.object(
+    Object.fromEntries(LANGS.map(([code, name]) => [code, fields.object(make(), { label: name })])),
+    { label: 'Traducciones (si se deja vacío se muestra el inglés)' },
+  );
+const featureRows = (label: string) =>
+  fields.array(
+    fields.object({ feature: fields.text({ label: 'Elemento' }), details: fields.text({ label: 'Detalle' }) }),
+    { label, itemLabel: (p) => p.fields.feature.value },
+  );
+
 const img = (label: string, dir: string) =>
   fields.image({ label, directory: `public/images/${dir}`, publicPath: `/images/${dir}/` });
 
@@ -103,6 +118,17 @@ export default config({
         ),
         additionalInfo: fields.text({ label: 'Información adicional', multiline: true }),
         mapQuery: fields.text({ label: 'Mapa: dirección para Google Maps (opcional)' }),
+        i18n: translations(() => ({
+          title: fields.text({ label: 'Nombre' }),
+          address: fields.text({ label: 'Dirección / ubicación' }),
+          pricePeriod: fields.text({ label: 'Periodo del precio' }),
+          summary: fields.text({ label: 'Resumen corto', multiline: true }),
+          description: fields.text({ label: 'Descripción', multiline: true }),
+          highlights: fields.array(fields.text({ label: 'Punto' }), { label: 'Puntos destacados', itemLabel: (p) => p.value }),
+          interiorFeatures: featureRows('Interior'),
+          exteriorFeatures: featureRows('Exterior'),
+          additionalInfo: fields.text({ label: 'Información adicional', multiline: true }),
+        })),
       },
     }),
     destinations: collection({
@@ -115,6 +141,7 @@ export default config({
         order: fields.integer({ label: 'Orden', defaultValue: 10 }),
         tagline: fields.text({ label: 'Frase corta' }),
         image: img('Imagen', 'destinations'),
+        i18n: translations(() => ({ name: fields.text({ label: 'Nombre' }), tagline: fields.text({ label: 'Frase corta' }) })),
       },
     }),
     team: collection({
@@ -129,6 +156,7 @@ export default config({
         role: fields.text({ label: 'Cargo' }),
         photo: img('Foto', 'team'),
         visible: fields.checkbox({ label: 'Mostrar en la web', defaultValue: true }),
+        i18n: translations(() => ({ badge: fields.text({ label: 'Etiqueta' }), role: fields.text({ label: 'Cargo' }) })),
       },
     }),
     posts: collection({
@@ -157,6 +185,7 @@ export default config({
             video: fields.file({ label: 'Vídeo (.mp4, vertical 9:16, máx. ~20 MB)', directory: 'public/video/reels', publicPath: '/video/reels/' }),
             poster: img('Imagen de portada (opcional)', 'reels'),
             link: fields.text({ label: 'Enlace al pulsar (ej. /collection/santa-ponca-house)' }),
+            i18n: translations(() => ({ title: fields.text({ label: 'Título' }) })),
           }),
           { label: 'Vídeos (arrastra para cambiar el orden)', itemLabel: (p) => p.fields.title.value || 'Vídeo' },
         ),
@@ -183,7 +212,11 @@ export default config({
       format: { data: 'yaml' },
       schema: {
         items: fields.array(
-          fields.object({ q: fields.text({ label: 'Pregunta' }), a: fields.text({ label: 'Respuesta', multiline: true }) }),
+          fields.object({
+            q: fields.text({ label: 'Pregunta (inglés)' }),
+            a: fields.text({ label: 'Respuesta (inglés)', multiline: true }),
+            i18n: translations(() => ({ q: fields.text({ label: 'Pregunta' }), a: fields.text({ label: 'Respuesta', multiline: true }) })),
+          }),
           { label: 'Preguntas', itemLabel: (p) => p.fields.q.value },
         ),
       },

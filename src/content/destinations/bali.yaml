@@ -2,3 +2,16 @@ name: Bali
 order: 4
 tagline: Oceanfront estates, scenic cliffs, coastal serenity.
 image: /images/destinations/bali.webp
+i18n:
+  es:
+    name: Bali
+    tagline: Fincas frente al océano, acantilados y serenidad costera.
+  de:
+    name: Bali
+    tagline: Anwesen am Ozean, malerische Klippen, Ruhe an der Küste.
+  zh:
+    name: 巴厘岛
+    tagline: 临海庄园、壮丽悬崖与海岸的宁静。
+  ar:
+    name: بالي
+    tagline: عقارات مطلة على المحيط ومنحدرات خلابة وهدوء ساحلي.

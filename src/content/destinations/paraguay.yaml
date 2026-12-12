@@ -2,3 +2,16 @@ name: Paraguay
 order: 2
 tagline: 0% growth in years
 image: /images/destinations/paraguay.webp
+i18n:
+  es:
+    name: Paraguay
+    tagline: 0% de crecimiento en años
+  de:
+    name: Paraguay
+    tagline: 0 % Wachstum seit Jahren
+  zh:
+    name: 巴拉圭
+    tagline: 多年 0% 增长
+  ar:
+    name: باراغواي
+    tagline: نمو 0% منذ سنوات

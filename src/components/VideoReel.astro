@@ -1,24 +1,29 @@
 ---
 import Icon from './Icon.astro';
 import { reels } from '../lib/site';
+import { getLang, useT, path } from '../i18n';
+const lang = getLang(Astro.params);
+const t = useT(lang);
+const items = reels.map((r: any) => ({ ...r, title: (lang !== 'en' && r.i18n?.[lang]?.title) || r.title, link: r.link ? path(r.link, lang) : '' }));
+const labels = JSON.stringify({ sound: t('reel.sound'), mute: t('reel.mute') });
 ---
-{reels.length > 0 && (
-<div class="reel-wrap reveal" data-reel>
+{items.length > 0 && (
+<div class="reel-wrap reveal" data-reel data-labels={labels} dir="ltr">
   <div class="track" data-track>
-    {reels.map((r, i) => (
+    {items.map((r, i) => (
       <figure class="slide" data-slide={i}>
         <video src={r.video} poster={r.poster ?? undefined} muted loop playsinline preload="metadata"></video>
         {(r.title || r.link) && (
-          <figcaption>{r.link ? <a href={r.link}>{r.title || 'View property'} <Icon name="chev" size={11} /></a> : r.title}</figcaption>
+          <figcaption>{r.link ? <a href={r.link}>{r.title || t('c.viewProperty')} <Icon name="chev" size={11} /></a> : r.title}</figcaption>
         )}
       </figure>
     ))}
   </div>
-  <button class="mute" data-mute aria-label="Turn sound on" aria-pressed="false"><Icon name="sound" size={16} /></button>
-  {reels.length > 1 && <>
-    <button class="nav prev" data-prev aria-label="Previous video"><Icon name="chevLeft" size={16} /></button>
-    <button class="nav next" data-next aria-label="Next video"><Icon name="chev" size={16} /></button>
-    <div class="dots">{reels.map((_, i) => <button data-dot={i} aria-label={`Video ${i + 1}`}></button>)}</div>
+  <button class="mute" data-mute aria-label={t('reel.sound')} aria-pressed="false"><Icon name="sound" size={16} /></button>
+  {items.length > 1 && <>
+    <button class="nav prev" data-prev aria-label={t('reel.prev')}><Icon name="chevLeft" size={16} /></button>
+    <button class="nav next" data-next aria-label={t('reel.next')}><Icon name="chev" size={16} /></button>
+    <div class="dots">{items.map((_, i) => <button data-dot={i} aria-label={`Video ${i + 1}`}></button>)}</div>
   </>}
 </div>
 )}
@@ -63,7 +68,7 @@ import { reels } from '../lib/site';
     root.querySelector('[data-next]')?.addEventListener('click', () => go(cur + 1));
     dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
     vids.forEach((v) => v.addEventListener('ended', () => go(cur + 1)));
-    mute.addEventListener('click', () => { sound = !sound; mute.setAttribute('aria-pressed', String(sound)); mute.setAttribute('aria-label', sound ? 'Mute' : 'Turn sound on'); play(); });
+    mute.addEventListener('click', () => { sound = !sound; mute.setAttribute('aria-pressed', String(sound)); const lb = JSON.parse(root.dataset.labels || '{}'); mute.setAttribute('aria-label', sound ? lb.mute : lb.sound); play(); });
     setCur(0);
   });
 </script>

@@ -1,49 +1,54 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
-import PropertyCard from '../../components/PropertyCard.astro';
-import LeadForm from '../../components/LeadForm.astro';
-import Faq from '../../components/Faq.astro';
-import CtaBanner from '../../components/CtaBanner.astro';
-import { getListings, STATUS_LABEL, formatPrice } from '../../lib/site';
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import PropertyCard from '../../../components/PropertyCard.astro';
+import LeadForm from '../../../components/LeadForm.astro';
+import Faq from '../../../components/Faq.astro';
+import CtaBanner from '../../../components/CtaBanner.astro';
+import { getListings, formatPrice } from '../../../lib/site';
+import { getLang, useT, path, tr, typeName, LANGS, DEFAULT_LANG } from '../../../i18n';
 
 export async function getStaticPaths() {
   const all = await getListings();
-  return all.map((item) => ({ params: { slug: item.id }, props: { item, all } }));
+  return LANGS.flatMap((l) => all.map((item) => ({ params: { lang: l === DEFAULT_LANG ? undefined : l, slug: item.id }, props: { item, all } })));
 }
 const { item, all } = Astro.props;
+const lang = getLang(Astro.params);
+const t = useT(lang);
 const d = item.data;
+const T = (f: string) => tr(d, lang, f as any);
+const title = T('title');
 const images = [d.cover, ...d.gallery].filter(Boolean) as string[];
 const top = images.slice(0, 6);
 const more = images.slice(6);
 const specs = [
-  d.propertyType && { label: 'Type', value: d.propertyType },
-  d.bathrooms != null && { label: 'Bathrooms', value: String(d.bathrooms) },
-  d.bedrooms != null && { label: d.category === 'yacht' ? 'Cabins' : 'Bedrooms', value: String(d.bedrooms) },
-  d.size && { label: d.category === 'yacht' ? 'Length' : 'Built Size', value: d.size },
-  ...d.specs,
+  d.propertyType && { label: t('p.type'), value: typeName(d.propertyType, lang) },
+  d.bathrooms != null && { label: t('p.bathrooms'), value: String(d.bathrooms) },
+  d.bedrooms != null && { label: d.category === 'yacht' ? t('p.cabins') : t('p.bedrooms'), value: String(d.bedrooms) },
+  d.size && { label: d.category === 'yacht' ? t('p.length') : t('p.builtSize'), value: d.size },
+  ...d.specs.map((s) => ({ label: t(`spec.${s.label}`), value: s.value })),
 ].filter(Boolean) as { label: string; value: string }[];
 const related = all.filter((x) => x.id !== item.id).slice(0, 3);
 const ref = d.specs.find((s) => /id|ref/i.test(s.label))?.value ?? item.id;
 ---
-<Base title={d.title} description={d.summary || d.description.slice(0, 155)} image={d.cover ?? undefined}>
+<Base title={title} description={T('summary') || String(T('description')).slice(0, 155)} image={d.cover ?? undefined}>
   <div class="page">
     <div class="container">
       <div class="head">
         <div>
-          <span class:list={['badge', d.status]}>{STATUS_LABEL[d.status]}</span>
-          <h1 class="h2">{d.title}</h1>
-          {d.address && <p class="addr"><Icon name="pin" size={14} /> {d.address}</p>}
+          <span class:list={['badge', d.status]}>{t(`status.${d.status}`)}</span>
+          <h1 class="h2">{title}</h1>
+          {d.address && <p class="addr"><Icon name="pin" size={14} /> {T('address')}</p>}
         </div>
-        <p class="price">{formatPrice(d.price, d.currency, d.pricePeriod)}</p>
+        <p class="price">{formatPrice(d.price, d.currency, T('pricePeriod'), lang, t('c.priceOnRequest'))}</p>
       </div>
 
       {top.length > 0 && (
         <div class:list={['gallery', `n${Math.min(top.length, 6)}`]} data-gallery>
           {top.map((src, i) => (
-            <button type="button" class={`g g${i}`} data-open={i} aria-label={`Open photo ${i + 1}`}>
-              <img src={src} alt={`${d.title} – photo ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} />
-              {i === top.length - 1 && images.length > top.length && <span class="more">+{images.length - top.length} photos</span>}
+            <button type="button" class={`g g${i}`} data-open={i} aria-label={`${t('p.photo')} ${i + 1}`}>
+              <img src={src} alt={`${title} – ${t('p.photo')} ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} />
+              {i === top.length - 1 && images.length > top.length && <span class="more">+{images.length - top.length} {t('p.photos')}</span>}
             </button>
           ))}
         </div>
@@ -55,26 +60,26 @@ const ref = d.specs.find((s) => /id|ref/i.test(s.label))?.value ?? item.id;
 
       <div class="layout">
         <div class="main">
-          {d.description && <section class="box"><h2>About This Property</h2>{d.description.split(/\n\s*\n/).map((p) => <p>{p}</p>)}</section>}
-          {d.highlights.length > 0 && <section class="box"><h2>Property Highlights</h2><ul class="bul">{d.highlights.map((h) => <li>{h}</li>)}</ul></section>}
-          {d.video && <section class="box"><h2>Property Video</h2><video src={d.video} controls playsinline preload="metadata" poster={d.cover ?? undefined}></video></section>}
-          {d.interiorFeatures.length > 0 && <section class="box"><h2>Interior Features</h2><table><thead><tr><th>Feature</th><th>Details</th></tr></thead><tbody>{d.interiorFeatures.map((f) => <tr><td>{f.feature}</td><td>{f.details}</td></tr>)}</tbody></table></section>}
-          {d.exteriorFeatures.length > 0 && <section class="box"><h2>Exterior Features</h2><table><thead><tr><th>Feature</th><th>Details</th></tr></thead><tbody>{d.exteriorFeatures.map((f) => <tr><td>{f.feature}</td><td>{f.details}</td></tr>)}</tbody></table></section>}
-          {d.additionalInfo && <section class="box"><h2>Additional Info</h2><p>{d.additionalInfo}</p></section>}
-          {d.mapQuery && <section class="box"><h2>Location</h2><iframe title="Map" loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(d.mapQuery)}&z=13&output=embed`}></iframe></section>}
-          {d.floorPlan && <section class="box"><h2>Floor Plan</h2><img src={d.floorPlan} alt="Floor plan" loading="lazy" /></section>}
-          {more.length > 0 && <section class="box"><h2>More Images</h2><div class="more-grid">{more.map((src, i) => <button type="button" data-open={i + top.length}><img src={src} alt="" loading="lazy" /></button>)}</div></section>}
+          {T('description') && <section class="box"><h2>{t('p.about')}</h2>{String(T('description')).split(/\n\s*\n/).map((p) => <p>{p}</p>)}</section>}
+          {T('highlights').length > 0 && <section class="box"><h2>{t('p.highlights')}</h2><ul class="bul">{T('highlights').map((h: string) => <li>{h}</li>)}</ul></section>}
+          {d.video && <section class="box"><h2>{t('p.video')}</h2><video src={d.video} controls playsinline preload="metadata" poster={d.cover ?? undefined}></video></section>}
+          {T('interiorFeatures').length > 0 && <section class="box"><h2>{t('p.interior')}</h2><table><thead><tr><th>{t('p.feature')}</th><th>{t('p.details')}</th></tr></thead><tbody>{T('interiorFeatures').map((f: any) => <tr><td>{f.feature}</td><td>{f.details}</td></tr>)}</tbody></table></section>}
+          {T('exteriorFeatures').length > 0 && <section class="box"><h2>{t('p.exterior')}</h2><table><thead><tr><th>{t('p.feature')}</th><th>{t('p.details')}</th></tr></thead><tbody>{T('exteriorFeatures').map((f: any) => <tr><td>{f.feature}</td><td>{f.details}</td></tr>)}</tbody></table></section>}
+          {T('additionalInfo') && <section class="box"><h2>{t('p.additional')}</h2><p>{T('additionalInfo')}</p></section>}
+          {d.mapQuery && <section class="box"><h2>{t('p.location')}</h2><iframe title="Map" loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(d.mapQuery)}&z=13&hl=${lang}&output=embed`}></iframe></section>}
+          {d.floorPlan && <section class="box"><h2>{t('p.floorPlan')}</h2><img src={d.floorPlan} alt="Floor plan" loading="lazy" /></section>}
+          {more.length > 0 && <section class="box"><h2>{t('p.moreImages')}</h2><div class="more-grid">{more.map((src, i) => <button type="button" data-open={i + top.length}><img src={src} alt="" loading="lazy" /></button>)}</div></section>}
         </div>
         <aside class="side">
           <div class="box sticky">
-            <h2>Interested in this Property?</h2>
-            <p class="muted">Fill out the form below and our team will be in touch within 24 hours.</p>
-            <LeadForm formName="tour-request" submit="Request a Tour" fields={[
-              { name: 'name', label: 'Full Name', required: true, placeholder: 'Jane Smith' },
-              { name: 'email', label: 'Email Address', type: 'email', required: true, placeholder: 'jane@mail.com' },
-              { name: 'phone', label: 'Phone Number', type: 'tel', required: true },
-              { name: 'property', label: 'Property', value: `${d.title} (${ref})` },
-              { name: 'message', label: 'Additional Message', textarea: true, placeholder: 'Type your message…' },
+            <h2>{t('p.interested')}</h2>
+            <p class="muted">{t('p.interestedText')}</p>
+            <LeadForm formName="tour-request" submit={t('p.requestTour')} fields={[
+              { name: 'name', label: t('f.name'), required: true },
+              { name: 'email', label: t('f.email'), type: 'email', required: true },
+              { name: 'phone', label: t('f.phone'), type: 'tel', required: true },
+              { name: 'property', label: t('f.property'), value: `${d.title} (${ref})` },
+              { name: 'message', label: t('f.message'), textarea: true, placeholder: t('f.messagePh') },
             ]} />
           </div>
         </aside>
@@ -82,7 +87,7 @@ const ref = d.specs.find((s) => /id|ref/i.test(s.label))?.value ?? item.id;
 
       {related.length > 0 && (
         <section class="related">
-          <h2 class="h3">Related Properties</h2>
+          <h2 class="h3">{t('p.related')}</h2>
           <div class="grid grid-3">{related.map((r) => <PropertyCard item={r} />)}</div>
         </section>
       )}
@@ -135,7 +140,7 @@ const ref = d.specs.find((s) => /id|ref/i.test(s.label))?.value ?? item.id;
   .box { background: #fff; border-radius: var(--radius); padding: 28px; margin-bottom: 20px; }
   .box h2 { font-size: 26px; margin-bottom: 18px; }
   .box p { color: var(--ink-2); font-size: 15px; } .box p + p { margin-top: 14px; }
-  .bul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 15px; line-height: 1.8; }
+  .bul { margin: 0; padding-inline-start: 18px; color: var(--ink-2); font-size: 15px; line-height: 1.8; }
   .box video, .box img { width: 100%; border-radius: var(--radius); }
   iframe { width: 100%; height: 380px; border: 0; border-radius: var(--radius); }
   table { width: 100%; border-collapse: collapse; font-size: 14px; border: 1px solid var(--line); }
@@ -151,7 +156,7 @@ const ref = d.specs.find((s) => /id|ref/i.test(s.label))?.value ?? item.id;
   .lightbox[open] { display: grid; place-items: center; }
   .lightbox img { max-width: 90vw; max-height: 86vh; object-fit: contain; }
   .lb-close, .lb-nav { position: fixed; background: none; border: 0; color: #fff; cursor: pointer; padding: 12px; }
-  .lb-close { top: 16px; right: 16px; } .prev { left: 12px; top: 50%; } .next { right: 12px; top: 50%; }
+  .lb-close { top: 16px; right: 16px; } .lightbox { direction: ltr; } .prev { left: 12px; top: 50%; } .next { right: 12px; top: 50%; }
   @media (max-width: 960px) {
     .layout { grid-template-columns: 1fr; } .sticky { position: static; }
     .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 120px; }

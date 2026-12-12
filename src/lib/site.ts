@@ -20,9 +20,9 @@ export const CATEGORY_LABEL: Record<string, string> = {
   property: 'Properties', yacht: 'Yachts', investment: 'Investments',
 };
 
-export function formatPrice(price?: number | null, currency = 'EUR', period = '') {
-  if (price == null) return 'Price on request';
-  const s = new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(price);
+export function formatPrice(price?: number | null, currency = 'EUR', period = '', lang = 'en', onRequest = 'Price on request') {
+  if (price == null) return onRequest;
+  const s = new Intl.NumberFormat(`${lang}-u-nu-latn`, { style: 'currency', currency, maximumFractionDigits: 0 }).format(price);
   return period ? `${s} ${period}` : s;
 }
 

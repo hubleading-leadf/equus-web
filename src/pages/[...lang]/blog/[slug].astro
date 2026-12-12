@@ -1,8 +1,10 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Base from '../../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
+import { LANGS, DEFAULT_LANG } from '../../../i18n';
 export async function getStaticPaths() {
-  return (await getCollection('posts')).map((p) => ({ params: { slug: p.id }, props: { p } }));
+  const posts = await getCollection('posts');
+  return LANGS.flatMap((l) => posts.map((p) => ({ params: { lang: l === DEFAULT_LANG ? undefined : l, slug: p.id }, props: { p } })));
 }
 const { p } = Astro.props;
 const { Content } = await render(p);

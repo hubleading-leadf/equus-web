@@ -1,9 +1,18 @@
 items:
-  - title: Villa tour in Mallorca
-    video: /video/reels/mallorca-villa-tour.mp4
-    poster: /images/reels/mallorca-villa-tour.jpg
-    link: /collection/santa-ponca-house
-  - title: Santa Ponça House
-    video: /video/santa-ponca-house.mp4
-    poster: /images/properties/santa-ponca-house/01-exterior.webp
-    link: /collection/santa-ponca-house
+- title: Villa tour in Mallorca
+  video: /video/reels/mallorca-villa-tour.mp4
+  poster: /images/reels/mallorca-villa-tour.jpg
+  link: /collection/santa-ponca-house
+  i18n:
+    es:
+      title: Tour por una villa en Mallorca
+    de:
+      title: Villa-Tour auf Mallorca
+    zh:
+      title: 马略卡别墅之旅
+    ar:
+      title: جولة في فيلا في مايوركا
+- title: Santa Ponça House
+  video: /video/santa-ponca-house.mp4
+  poster: /images/properties/santa-ponca-house/01-exterior.webp
+  link: /collection/santa-ponca-house

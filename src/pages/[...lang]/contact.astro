@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import Icon from '../../components/Icon.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { settings } from '../../lib/site';
+import { getLang, useT, path, langPaths, tr } from '../../i18n';
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+const t = useT(lang);
+const L = (p: string) => path(p, lang);
+
+---
+<Base title={t('nav.contact')} description={t('contact.lead')}>
+  <section class="section">
+    <div class="container two">
+      <div class="left">
+        <Eyebrow>{t('contact.eyebrow')}</Eyebrow>
+        <h1 class="h1">{t('contact.title')}</h1>
+        <p class="lead">{t('contact.lead')}</p>
+        <ul class="direct">
+          {settings.phone && <li><Icon name="phone" size={18} /><a href={`tel:${settings.phone}`} dir="ltr">{settings.phone}</a></li>}
+          {settings.email && <li><Icon name="mail" size={18} /><a href={`mailto:${settings.email}`}>{settings.email}</a></li>}
+        </ul>
+      </div>
+      <div class="card">
+        <h2 class="h3">{t('contact.formTitle')}</h2>
+        <p class="muted">{t('contact.formLead')}</p>
+        <LeadForm formName="contact" submit={t('contact.send')} fields={[
+          { name: 'name', label: t('f.name'), required: true },
+          { name: 'email', label: t('f.email'), type: 'email', required: true },
+          { name: 'phone', label: t('f.phone'), type: 'tel', required: true },
+          { name: 'inquiry', label: t('f.inquiry'), options: ['opt.buying', 'opt.selling', 'opt.yachts', 'opt.invest', 'opt.general'].map((k) => t(k as any)) },
+          { name: 'message', label: t('f.message'), textarea: true },
+        ]} />
+      </div>
+    </div>
+  </section>
+  <Faq />
+  <CtaBanner />
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .left { display: grid; gap: 20px; }
+  .direct { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 14px; font-size: 18px; }
+  .direct li { display: flex; gap: 12px; align-items: center; }
+  .card { background: #f7f7f7; padding: 32px; border-radius: var(--radius); }
+  .card .muted { color: var(--muted); margin: 8px 0 24px; }
+  .card :global(.field input), .card :global(.field select), .card :global(.field textarea) { background: #fff; }
+  @media (max-width: 960px) { .two { grid-template-columns: 1fr; gap: 32px; } }
+</style>

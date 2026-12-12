@@ -1,0 +1,128 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Eyebrow from '../../../components/Eyebrow.astro';
+import Icon from '../../../components/Icon.astro';
+import PropertyCard from '../../../components/PropertyCard.astro';
+import Faq from '../../../components/Faq.astro';
+import CtaBanner from '../../../components/CtaBanner.astro';
+import { getListings, getDestinations } from '../../../lib/site';
+import { getLang, useT, langPaths, tr, typeName } from '../../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+const t = useT(lang);
+const listings = await getListings();
+const destinations = await getDestinations();
+const types = [...new Set(listings.map((l) => l.data.propertyType).filter(Boolean))].sort();
+const statuses = ['for-sale', 'for-rent', 'sold', 'investment'];
+const prices = [500_000, 1_000_000, 2_000_000, 5_000_000, 10_000_000, 20_000_000];
+const fmt = (n: number) => new Intl.NumberFormat(`${lang}-u-nu-latn`, { style: 'currency', currency: 'EUR', notation: 'compact', maximumFractionDigits: 0 }).format(n);
+const words = JSON.stringify({ one: t('col.one'), many: t('col.many') });
+---
+<Base title={t('c.collection')} description={t('col.lead')}>
+  <section class="section intro">
+    <div class="container center">
+      <Eyebrow center>{t('col.eyebrow')}</Eyebrow>
+      <h1 class="h1" set:html={t('col.title')} />
+      <p class="lead">{t('col.lead')}</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <form class="filters" data-filters data-words={words}>
+      <label class="q"><span><Icon name="search" size={13} /> {t('col.search')}</span>
+        <input name="q" type="search" placeholder={t('col.searchPh')} /></label>
+      <label><span><Icon name="home" size={13} /> {t('col.category')}</span>
+        <select name="category"><option value="">{t('col.all')}</option>{['property', 'yacht', 'investment'].map((v) => <option value={v}>{t(`cat.${v}`)}</option>)}</select></label>
+      <label><span><Icon name="filter" size={13} /> {t('col.status')}</span>
+        <select name="status"><option value="">{t('col.all')}</option>{statuses.map((v) => <option value={v}>{t(`status.${v}`)}</option>)}</select></label>
+      <label><span><Icon name="building" size={13} /> {t('col.type')}</span>
+        <select name="type"><option value="">{t('col.all')}</option>{types.map((v) => <option value={v}>{typeName(v, lang)}</option>)}</select></label>
+      <label><span><Icon name="map" size={13} /> {t('col.locations')}</span>
+        <select name="destination"><option value="">{t('col.all')}</option>{destinations.map((d) => <option value={d.id}>{tr(d.data, lang, 'name')}</option>)}</select></label>
+      <label><span>{t('s.minPrice')}</span>
+        <select name="minPrice"><option value="">{t('s.any')}</option>{prices.map((p) => <option value={p}>{fmt(p)}</option>)}</select></label>
+      <label><span>{t('s.maxPrice')}</span>
+        <select name="maxPrice"><option value="">{t('s.any')}</option>{prices.map((p) => <option value={p}>{fmt(p)}</option>)}</select></label>
+      <label><span><Icon name="bed" size={13} /> {t('s.beds')}</span>
+        <select name="beds"><option value="">{t('s.any')}</option>{[1, 2, 3, 4, 5, 6].map((n) => <option value={n}>{n}+</option>)}</select></label>
+      <button type="reset" class="reset"><Icon name="x" size={13} /> {t('col.reset')}</button>
+    </form>
+
+    <p class="count" data-count></p>
+    <div class="grid grid-3 results">
+      {listings.map((item) => (
+        <PropertyCard item={item} attrs={{
+          'data-item': '',
+          'data-category': item.data.category,
+          'data-status': item.data.status,
+          'data-type': item.data.propertyType,
+          'data-destination': item.data.destination ?? '',
+          'data-price': item.data.price != null ? String(item.data.price) : '',
+          'data-beds': item.data.bedrooms != null ? String(item.data.bedrooms) : '',
+          'data-text': [item.data.title, tr(item.data, lang, 'title'), item.data.address, tr(item.data, lang, 'summary'), item.data.propertyType, typeName(item.data.propertyType, lang)].join(' ').toLowerCase(),
+        }} />
+      ))}
+    </div>
+    <p class="empty" data-empty hidden>{t('col.none')} <button type="button" data-clear>{t('col.clear')}</button></p>
+  </section>
+
+  <Faq />
+  <CtaBanner />
+</Base>
+
+<style>
+  .intro { padding-bottom: 48px; }
+  .center { text-align: center; display: grid; justify-items: center; gap: 18px; }
+  .center .lead { max-width: 52ch; }
+  .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: end; margin-bottom: 20px; padding: 20px; background: #f7f7f7; border-radius: var(--radius); }
+  .filters label { display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); }
+  .filters label span { display: flex; gap: 6px; align-items: center; }
+  .filters select, .filters input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); background: #fff; border-radius: 4px; font-size: 14px; }
+  .q { grid-column: span 4; }
+  .reset { display: flex; gap: 6px; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid var(--line); background: #fff; border-radius: 4px; font-size: 13px; color: var(--muted); cursor: pointer; grid-column: 4; }
+  .count { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+  .results { padding-bottom: 40px; }
+  .empty { padding: 40px 0 80px; text-align: center; color: var(--muted); }
+  .empty button { background: none; border: 0; text-decoration: underline; cursor: pointer; }
+  @media (max-width: 900px) { .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .q { grid-column: span 2; } .reset { grid-column: span 2; } }
+</style>
+
+<script>
+  const form = document.querySelector('[data-filters]') as HTMLFormElement;
+  const items = [...document.querySelectorAll<HTMLElement>('[data-item]')];
+  const count = document.querySelector('[data-count]') as HTMLElement;
+  const empty = document.querySelector('[data-empty]') as HTMLElement;
+  const words = JSON.parse(form.dataset.words || '{}');
+  const keys = ['q', 'category', 'status', 'type', 'destination', 'minPrice', 'maxPrice', 'beds'] as const;
+  const field = (k: string) => form.elements.namedItem(k) as HTMLInputElement;
+
+  // Pre-fill from the URL (e.g. the home search or ?category=yacht from the menu)
+  const params = new URLSearchParams(location.search);
+  keys.forEach((k) => { const v = params.get(k); if (v) field(k).value = v; });
+
+  function apply() {
+    const f = Object.fromEntries(keys.map((k) => [k, (field(k).value || '').trim()]));
+    const minP = +f.minPrice || 0, maxP = +f.maxPrice || Infinity, beds = +f.beds || 0;
+    let n = 0;
+    for (const el of items) {
+      const d = el.dataset;
+      const price = d.price ? +d.price : null;
+      const ok = (!f.category || d.category === f.category) && (!f.status || d.status === f.status) &&
+        (!f.type || d.type === f.type) && (!f.destination || d.destination === f.destination) &&
+        (price == null ? !f.minPrice && !f.maxPrice : price >= minP && price <= maxP) &&
+        (!beds || (+(d.beds || 0) >= beds)) &&
+        (!f.q || f.q.toLowerCase().split(/\s+/).every((w) => d.text!.includes(w)));
+      el.hidden = !ok; if (ok) { n++; el.classList.add('in'); }
+    }
+    count.textContent = `${n} ${n === 1 ? words.one : words.many}`;
+    empty.hidden = n > 0;
+    const qs = new URLSearchParams(Object.entries(f).filter(([, v]) => v) as [string, string][]).toString();
+    try { history.replaceState(null, '', qs ? `?${qs}` : location.pathname); } catch {}
+  }
+  form.addEventListener('input', apply);
+  form.addEventListener('submit', (e) => { e.preventDefault(); apply(); });
+  form.addEventListener('reset', () => setTimeout(apply));
+  document.querySelector('[data-clear]')!.addEventListener('click', () => form.reset());
+  apply();
+</script>

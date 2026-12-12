@@ -4,3 +4,16 @@ badge: Creative
 role: Creative Director
 photo: null
 visible: true
+i18n:
+  es:
+    badge: Creatividad
+    role: Director creativo
+  de:
+    badge: Kreativ
+    role: Kreativdirektor
+  zh:
+    badge: 创意
+    role: 创意总监
+  ar:
+    badge: الإبداع
+    role: المدير الإبداعي

@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getLang, useT, path, langPaths, tr } from '../../i18n';
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+const t = useT(lang);
+const L = (p: string) => path(p, lang);
+---
+<Base title={t('nav.privacy')}>
+  <section class="section"><div class="container" style="max-width:760px">
+    <h1 class="h2">{t('nav.privacy')}</h1>
+    <p class="lead" style="margin-top:20px">{t('legal.soon')}</p>
+  </div></section>
+</Base>

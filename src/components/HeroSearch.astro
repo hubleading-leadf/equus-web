@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import { getDestinations } from '../lib/site';
+import { getLang, useT, path, tr } from '../i18n';
+const lang = getLang(Astro.params);
+const t = useT(lang);
+const destinations = await getDestinations();
+const budgets = [1_000_000, 2_000_000, 5_000_000, 10_000_000, 20_000_000];
+const fmt = (n: number) => new Intl.NumberFormat(`${lang}-u-nu-latn`, { style: 'currency', currency: 'EUR', notation: 'compact', maximumFractionDigits: 0 }).format(n);
+---
+<form class="hero-search" method="get" action={path('/collection', lang)} role="search">
+  <label>
+    <span>{t('s.what')}</span>
+    <select name="category">
+      <option value="">{t('col.all')}</option>
+      <option value="property">{t('cat.property')}</option>
+      <option value="yacht">{t('cat.yacht')}</option>
+      <option value="investment">{t('cat.investment')}</option>
+    </select>
+  </label>
+  <label>
+    <span>{t('s.where')}</span>
+    <select name="destination">
+      <option value="">{t('s.anyWhere')}</option>
+      {destinations.map((d) => <option value={d.id}>{tr(d.data, lang, 'name')}</option>)}
+    </select>
+  </label>
+  <label>
+    <span>{t('s.budget')}</span>
+    <select name="maxPrice">
+      <option value="">{t('s.any')}</option>
+      {budgets.map((b) => <option value={b}>{fmt(b)}</option>)}
+    </select>
+  </label>
+  <button class="btn btn-dark go" type="submit"><Icon name="search" size={16} /> {t('s.go')}</button>
+</form>
+<script>
+  // Drop empty fields so the URL stays clean
+  document.querySelectorAll<HTMLFormElement>('.hero-search').forEach((f) => f.addEventListener('submit', () => {
+    f.querySelectorAll('select').forEach((s) => { if (!s.value) s.disabled = true; });
+    setTimeout(() => f.querySelectorAll('select').forEach((s) => (s.disabled = false)), 0);
+  }));
+</script>
+<style>
+  .hero-search { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 4px; width: min(820px, 100%); padding: 6px; background: rgba(255,255,255,.96); border-radius: 10px; color: #111; text-align: start; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  label { display: grid; gap: 2px; padding: 8px 14px; border-inline-end: 1px solid var(--line); }
+  label:nth-child(3) { border-inline-end: 0; }
+  label span { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  select { border: 0; background: transparent; font-size: 15px; padding: 2px 0; cursor: pointer; outline: none; width: 100%; }
+  .go { border-radius: 6px; padding: 0 22px; justify-content: center; }
+  @media (max-width: 700px) {
+    .hero-search { grid-template-columns: 1fr 1fr; }
+    label { border: 0; border-bottom: 1px solid var(--line); }
+    label:nth-child(3) { grid-column: 1 / -1; border-bottom: 0; }
+    .go { grid-column: 1 / -1; padding: 14px; }
+  }
+</style>

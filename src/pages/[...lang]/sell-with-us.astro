@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import Icon from '../../components/Icon.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { getLang, useT, path, langPaths, tr } from '../../i18n';
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+const t = useT(lang);
+const L = (p: string) => path(p, lang);
+
+const steps = [1, 2, 3, 4, 5].map((i) => [t(`sell.st${i}t` as any), t(`sell.st${i}d` as any)]);
+const why = [1, 2, 3, 4].map((i) => [t(`sell.w${i}t` as any), t(`sell.w${i}d` as any)]);
+const stats = [['32', t('sell.k1')], ['$450M+', t('sell.k2')], ['65+', t('sell.k3')], ['98%', t('sell.k4')]];
+---
+<Base title={t('nav.sell')} description={t('sell.lead')}>
+  <section class="hero">
+    <img src="/images/properties/santa-ponca-house/01-exterior.webp" alt="" />
+    <div class="container inner">
+      <Eyebrow>{t('nav.sell')}</Eyebrow>
+      <h1 class="h1">{t('sell.title')}</h1>
+      <p class="lead">{t('sell.lead')}</p>
+      <a href="#valuation" class="btn btn-light">{t('sell.freeValuation')} <Icon name="chev" size={12} /></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Eyebrow>{t('sell.processEyebrow')}</Eyebrow>
+      <div class="section-head"><div><h2 class="h2">{t('sell.processTitle')}</h2><p class="lead">{t('sell.processLead')}</p></div><a href="#valuation" class="btn btn-dark">{t('sell.fillForm')} <Icon name="chev" size={12} /></a></div>
+      <ol class="steps">{steps.map(([t, p], i) => <li class="reveal"><span>{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{p}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section bg-cream">
+    <div class="container">
+      <Eyebrow>{t('sell.whyEyebrow')}</Eyebrow>
+      <div class="section-head"><div><h2 class="h2">{t('sell.whyTitle')}</h2><p class="lead">{t('sell.whyLead')}</p></div></div>
+      <div class="grid grid-4">{why.map(([t, p]) => <div class="why reveal"><Icon name="check" size={20} /><h3>{t}</h3><p>{p}</p></div>)}</div>
+      <div class="stats">{stats.map(([n, l]) => <div class="reveal"><strong>{n}</strong><span>{l}</span></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section" id="valuation">
+    <div class="container two">
+      <div>
+        <Eyebrow>{t('sell.valEyebrow')}</Eyebrow>
+        <h2 class="h2">{t('sell.valTitle')}</h2>
+        <p class="lead" style="margin-top:16px">{t('sell.valLead')}</p>
+      </div>
+      <LeadForm formName="valuation" submit={t('sell.valSubmit')} fields={[
+        { name: 'name', label: t('f.name'), required: true },
+        { name: 'email', label: t('f.email'), type: 'email', required: true },
+        { name: 'phone', label: t('f.phone'), type: 'tel', required: true },
+        { name: 'location', label: t('f.location'), required: true },
+        { name: 'propertyType', label: t('f.propertyType'), options: ['opt.single', 'opt.multi', 'opt.penthouse', 'opt.waterfront', 'opt.condo', 'opt.yacht', 'opt.other'].map((k) => t(k as any)) },
+        { name: 'message', label: t('f.message'), textarea: true },
+      ]} />
+    </div>
+  </section>
+  <Faq />
+  <CtaBanner />
+</Base>
+<style>
+  .hero { position: relative; min-height: 78vh; display: grid; align-items: end; color: #fff; overflow: hidden; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.7), rgba(0,0,0,.1)); }
+  .inner { position: relative; z-index: 1; padding-bottom: 72px; display: grid; gap: 20px; justify-items: start; }
+  .inner h1 { max-width: 16ch; } .inner .lead { color: rgba(255,255,255,.85); }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+  .steps li { border-top: 1px solid var(--ink); padding-top: 18px; display: grid; gap: 10px; align-content: start; }
+  .steps span { font-size: 13px; color: var(--muted); } .steps h3 { font-size: 22px; } .steps p { color: var(--muted); font-size: 15px; }
+  .why { background: #fff; border-radius: var(--radius); padding: 24px; display: grid; gap: 10px; align-content: start; } .why h3 { font-size: 20px; } .why p { color: var(--muted); font-size: 15px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; }
+  .stats strong { display: block; font-family: var(--font-head); font-size: clamp(36px, 4vw, 56px); font-weight: 400; } .stats span { color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; gap: 32px; } .stats { grid-template-columns: 1fr 1fr; } }
+</style>

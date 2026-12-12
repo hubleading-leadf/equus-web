@@ -1,29 +1,41 @@
 ---
+import Icon from './Icon.astro';
+import { getLang, useT, path, stripLang, LANGS, LANG_NAMES } from '../i18n';
 interface Props { overlay?: boolean }
 const { overlay = false } = Astro.props;
+const lang = getLang(Astro.params);
+const t = useT(lang);
+const here = stripLang(Astro.url.pathname);
 const nav = [
-  { href: '/sell-with-us', label: 'Sell With Us' },
-  { href: '/collection?category=property', label: 'Properties' },
-  { href: '/collection?category=yacht', label: 'Yachts' },
-  { href: '/investments', label: 'Investments' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/sell-with-us', label: t('nav.sell') },
+  { href: '/collection?category=property', label: t('nav.properties') },
+  { href: '/collection?category=yacht', label: t('nav.yachts') },
+  { href: '/investments', label: t('nav.investments') },
+  { href: '/contact', label: t('nav.contact') },
 ];
-import Icon from './Icon.astro';
 ---
 <header class:list={['site-header', { overlay }]} data-header>
   <div class="container bar">
-    <a href="/" class="logo" aria-label="Equus Royal Collection – Home">
-      <img src="/images/brand/logo-wordmark.png" alt="Equus | The Royal Collection" width="300" height="100" />
+    <a href={path('/', lang)} class="logo" aria-label="Equus Royal Collection">
+      <img src="/images/brand/logo-wordmark.png" alt="Equus | The Royal Collection" width="300" height="35" />
     </a>
     <nav class="nav" aria-label="Main">
-      {nav.map((n) => (
-        <a href={n.href} data-nav>{n.label}</a>
-      ))}
+      {nav.map((n) => <a href={path(n.href, lang)} data-nav>{n.label}</a>)}
     </nav>
-    <button class="menu-btn" aria-label="Menu" aria-expanded="false" data-menu-btn><Icon name="menu" size={22} /></button>
+    <div class="right">
+      <details class="lang" data-lang-menu>
+        <summary aria-label={t('nav.language')}>{lang.toUpperCase()} <Icon name="chev" size={10} class="down" /></summary>
+        <ul>
+          {LANGS.map((l) => (
+            <li><a href={path(here, l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} data-lang-link>{LANG_NAMES[l]}</a></li>
+          ))}
+        </ul>
+      </details>
+      <button class="menu-btn" aria-label={t('nav.menu')} aria-expanded="false" data-menu-btn><Icon name="menu" size={22} /></button>
+    </div>
   </div>
   <div class="mobile-nav" data-mobile-nav hidden>
-    {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    {nav.map((n) => <a href={path(n.href, lang)}>{n.label}</a>)}
   </div>
 </header>
 
@@ -31,30 +43,42 @@ import Icon from './Icon.astro';
   .site-header { position: sticky; top: 0; z-index: 50; background: var(--black); color: var(--white); transition: background .3s; }
   .site-header.overlay { position: fixed; left: 0; right: 0; background: transparent; }
   .site-header.overlay.scrolled { background: rgba(0,0,0,.85); backdrop-filter: blur(10px); }
-  .bar { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; }
   .logo img { height: 30px; width: auto; }
-  .nav { display: flex; gap: 32px; font-size: 15px; }
-  .nav a { opacity: .85; transition: opacity .2s; position: relative; }
+  .nav { display: flex; gap: 28px; font-size: 15px; margin-inline-start: auto; margin-inline-end: 12px; }
+  .nav a { opacity: .85; transition: opacity .2s; position: relative; white-space: nowrap; }
   .nav a:hover, .nav a[aria-current] { opacity: 1; }
-  .nav a[aria-current]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: currentColor; }
+  .nav a[aria-current]::after { content: ''; position: absolute; inset-inline: 0; bottom: -6px; height: 1px; background: currentColor; }
+  .right { display: flex; align-items: center; gap: 8px; }
+  .lang { position: relative; font-size: 14px; }
+  .lang summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang :global(.down) { transform: rotate(90deg); }
+  .lang ul { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); list-style: none; margin: 0; padding: 6px; background: #fff; color: #000; border-radius: 6px; box-shadow: 0 12px 30px rgba(0,0,0,.2); min-width: 150px; }
+  .lang a { display: block; padding: 8px 12px; border-radius: 4px; }
+  .lang a:hover { background: #f1f1f1; }
+  .lang a[aria-current] { font-weight: 600; }
   .menu-btn { display: none; background: none; border: 0; color: inherit; padding: 8px; cursor: pointer; }
   .mobile-nav { display: grid; padding: 8px var(--pad) 24px; background: var(--black); }
   .mobile-nav[hidden] { display: none; }
   .mobile-nav a { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 18px; }
-  @media (max-width: 860px) { .nav { display: none; } .menu-btn { display: block; } .logo img { height: 24px; } }
+  @media (max-width: 1080px) { .nav { gap: 18px; font-size: 14px; } }
+  @media (max-width: 920px) { .nav { display: none; } .menu-btn { display: block; } .logo img { height: 24px; } }
 </style>
 
 <script>
   const h = document.querySelector('[data-header]') as HTMLElement;
   const btn = document.querySelector('[data-menu-btn]') as HTMLButtonElement;
   const mob = document.querySelector('[data-mobile-nav]') as HTMLElement;
-  // Highlight the current menu item (Properties vs Yachts share /collection)
-  const here = location.pathname.replace(/\/$/, '') + location.search;
+  // Highlight the current menu item (Properties and Yachts share /collection)
   document.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach((a) => {
-    const u = new URL(a.href); const p = u.pathname.replace(/\/$/, '');
-    const match = u.search ? here.startsWith(p) && location.search.includes(u.search.slice(1)) : location.pathname.startsWith(p);
-    if (match) a.setAttribute('aria-current', 'page');
+    const u = new URL(a.href, location.href);
+    const same = location.pathname.replace(/\/(index\.html)?$/, '') === u.pathname.replace(/\/(index\.html)?$/, '');
+    const q = u.search.slice(1);
+    if (same && (!q || location.search.includes(q))) a.setAttribute('aria-current', 'page');
   });
+  // Keep filters (?category=…) when switching language
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((a) => { if (location.search) a.href += location.search; });
   const onScroll = () => h.classList.toggle('scrolled', window.scrollY > 40);
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
   btn.addEventListener('click', () => {

@@ -1,16 +1,20 @@
 ---
 import Icon from './Icon.astro';
 import { settings } from '../lib/site';
+import { getLang, useT, path } from '../i18n';
+const lang = getLang(Astro.params);
+const t = useT(lang);
+const L = (p: string) => path(p, lang);
 const year = new Date().getFullYear();
 ---
 <footer class="footer bg-black">
   <div class="container">
     <div class="cols">
       <div>
-        <p class="tagline">{settings.tagline}</p>
+        <p class="tagline">{t('c.tagline')}</p>
         <div class="contact">
-          {settings.phone && <a href={`tel:${settings.phone}`} aria-label="Call us" class="sq"><Icon name="phone" size={18} /></a>}
-          {settings.email && <a href={`mailto:${settings.email}`} aria-label="Email us" class="sq"><Icon name="mail" size={18} /></a>}
+          {settings.phone && <a href={`tel:${settings.phone}`} aria-label={settings.phone} class="sq"><Icon name="phone" size={18} /></a>}
+          {settings.email && <a href={`mailto:${settings.email}`} aria-label={settings.email} class="sq"><Icon name="mail" size={18} /></a>}
         </div>
         <div class="social">
           {settings.linkedin && <a href={settings.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener"><Icon name="linkedin" size={18} /></a>}
@@ -19,17 +23,17 @@ const year = new Date().getFullYear();
         </div>
       </div>
       <div>
-        <h4>Navigation</h4>
-        <a href="/">Home</a><a href="/blog">Blogs</a><a href="/contact">Contact</a><a href="/about-us">About Us</a>
+        <h4>{t('nav.navigation')}</h4>
+        <a href={L('/')}>{t('nav.home')}</a><a href={L('/blog')}>{t('nav.blog')}</a><a href={L('/contact')}>{t('nav.contact')}</a><a href={L('/about-us')}>{t('nav.about')}</a>
       </div>
       <div>
-        <h4>Quick Links</h4>
-        <a href="/collection">Buy Properties</a><a href="/sell-with-us">Sell Properties</a><a href="/investments">Investments</a><a href="/about-us#team">Meet Our Agents</a>
+        <h4>{t('nav.quick')}</h4>
+        <a href={L('/collection')}>{t('nav.buy')}</a><a href={L('/sell-with-us')}>{t('nav.sellProps')}</a><a href={L('/investments')}>{t('nav.investments')}</a><a href={L('/about-us') + '#team'}>{t('nav.agents')}</a>
       </div>
     </div>
-    <img class="mark" src="/images/brand/logo-horse.png" alt="Equus Royal Collection" width="300" height="200" loading="lazy" />
+    <img class="mark" src="/images/brand/logo-horse.png" alt="Equus Royal Collection" width="300" height="213" loading="lazy" />
     <div class="legal">
-      <div class="links"><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a></div>
+      <div class="links"><a href={L('/terms')}>{t('nav.terms')}</a><a href={L('/privacy')}>{t('nav.privacy')}</a></div>
       <span>{settings.license}</span>
     </div>
     <p class="copy">© {year} <strong>Equus Royal Collection</strong></p>
@@ -39,10 +43,10 @@ const year = new Date().getFullYear();
 <style>
   .footer { padding: 88px 0 28px; }
   .cols { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; }
-  .tagline { font-family: var(--font-head); font-size: 24px; max-width: 16ch; line-height: 1.25; }
+  .tagline { font-family: var(--font-head); font-size: 24px; max-width: 18ch; line-height: 1.25; }
   .contact { display: flex; gap: 10px; margin: 20px 0 18px; }
   .sq { width: 40px; height: 40px; display: grid; place-items: center; background: var(--soft); color: var(--black); }
-  .social { display: flex; gap: 20px; padding-left: 10px; }
+  .social { display: flex; gap: 20px; padding-inline-start: 10px; }
   h4 { font-family: var(--font-body); font-size: 15px; font-weight: 600; margin-bottom: 18px; letter-spacing: 0; }
   .cols > div:not(:first-child) { display: grid; align-content: start; gap: 14px; }
   .cols > div:not(:first-child) a, .social a { color: rgba(255,255,255,.65); font-size: 15px; transition: color .2s; }

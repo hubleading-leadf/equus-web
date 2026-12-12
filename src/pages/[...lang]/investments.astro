@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import Icon from '../../components/Icon.astro';
+import PropertyCard from '../../components/PropertyCard.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { getListings, getDestinations } from '../../lib/site';
+import { getLang, useT, path, langPaths, tr } from '../../i18n';
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+const t = useT(lang);
+const L = (p: string) => path(p, lang);
+
+const destinations = await getDestinations();
+const items = (await getListings()).filter((l) => l.data.status === 'investment' || l.data.category === 'investment');
+---
+<Base title={t('nav.investments')} description={t('home.invLead')}>
+  <section class="section">
+    <div class="container center">
+      <Eyebrow center>{t('nav.investments')}</Eyebrow>
+      <h1 class="h1">{t('home.invTitle')}</h1>
+      <p class="lead">{t('home.invLead')}</p>
+    </div>
+  </section>
+  <section class="container">
+    <div class="grid grid-4">
+      {destinations.map((d) => (
+        <a href={L(`/collection?destination=${d.id}`)} class="dest reveal">
+          {d.data.image && <img src={d.data.image} alt={d.data.name} loading="lazy" />}
+          <span class="txt"><h3>{tr(d.data, lang, 'name')}</h3>{tr(d.data, lang, 'tagline') && <p>{tr(d.data, lang, 'tagline')}</p>}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  {items.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <Eyebrow>{t('inv.oppEyebrow')}</Eyebrow>
+        <div class="section-head"><h2 class="h2">{t('inv.oppTitle')}</h2><a href={L('/collection?status=investment')} class="btn btn-dark">{t('c.viewAll')} <Icon name="chev" size={12} /></a></div>
+        <div class="grid grid-3">{items.map((i) => <PropertyCard item={i} />)}</div>
+      </div>
+    </section>
+  )}
+  <Faq />
+  <CtaBanner />
+</Base>
+<style>
+  .center { text-align: center; display: grid; justify-items: center; gap: 18px; } .center .lead { max-width: 52ch; }
+  .dest { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: var(--radius); overflow: hidden; color: #fff; background: #222; }
+  .dest img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; } .dest:hover img { transform: scale(1.05); }
+  .dest::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.65), transparent 55%); }
+  .txt { position: absolute; inset-inline: 18px; bottom: 18px; z-index: 1; } .txt h3 { font-size: 28px; } .txt p { font-size: 14px; opacity: .85; margin-top: 6px; }
+</style>

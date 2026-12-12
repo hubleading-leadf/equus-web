@@ -4,3 +4,16 @@ badge: Leadership
 role: Managing Partner
 photo: null
 visible: false
+i18n:
+  es:
+    badge: Dirección
+    role: Socia directora
+  de:
+    badge: Leitung
+    role: Geschäftsführende Partnerin
+  zh:
+    badge: 管理层
+    role: 执行合伙人
+  ar:
+    badge: القيادة
+    role: شريكة إدارية

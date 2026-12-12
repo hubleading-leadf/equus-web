@@ -1,20 +1,24 @@
 ---
 import Icon from './Icon.astro';
-import { STATUS_LABEL, formatPrice } from '../lib/site';
+import { formatPrice } from '../lib/site';
+import { getLang, useT, path, tr } from '../i18n';
 import type { CollectionEntry } from 'astro:content';
 interface Props { item: CollectionEntry<'properties'>; attrs?: Record<string, string> }
 const { item, attrs = {} } = Astro.props;
 const d = item.data;
-const href = `/collection/${item.id}`;
+const lang = getLang(Astro.params);
+const t = useT(lang);
+const href = path(`/collection/${item.id}`, lang);
+const title = tr(d, lang, 'title');
 ---
 <article class="card reveal" {...attrs}>
   <a href={href} class="media">
-    {d.cover && <img src={d.cover} alt={d.title} loading="lazy" width="800" height="450" />}
-    <span class:list={['badge', d.status, 'pos']}>{STATUS_LABEL[d.status]}</span>
+    {d.cover && <img src={d.cover} alt={title} loading="lazy" width="800" height="450" />}
+    <span class:list={['badge', d.status, 'pos']}>{t(`status.${d.status}` as any)}</span>
   </a>
   <div class="body">
-    <h3><a href={href}>{d.title}</a></h3>
-    {d.address && <p class="addr"><Icon name="pin" size={13} /> {d.address}</p>}
+    <h3><a href={href}>{title}</a></h3>
+    {d.address && <p class="addr"><Icon name="pin" size={13} /> {tr(d, lang, 'address')}</p>}
     {(d.bedrooms || d.bathrooms || d.size) && (
       <ul class="meta">
         {d.bedrooms != null && <li><Icon name="bed" size={15} /> {d.bedrooms}</li>}
@@ -23,8 +27,8 @@ const href = `/collection/${item.id}`;
       </ul>
     )}
     <div class="foot">
-      <span class="price">{formatPrice(d.price, d.currency, d.pricePeriod)}</span>
-      <a href={href} class="go" aria-label={`View ${d.title}`}><Icon name="chev" size={14} /></a>
+      <span class="price">{formatPrice(d.price, d.currency, tr(d, lang, 'pricePeriod'), lang, t('c.priceOnRequest'))}</span>
+      <a href={href} class="go" aria-label={`${t('c.viewProperty')}: ${title}`}><Icon name="chev" size={14} /></a>
     </div>
   </div>
 </article>
@@ -34,7 +38,7 @@ const href = `/collection/${item.id}`;
   .media { position: relative; display: block; aspect-ratio: 16 / 10.5; overflow: hidden; border-radius: var(--radius); background: var(--soft); }
   .media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
   .card:hover .media img { transform: scale(1.04); }
-  .pos { position: absolute; top: 12px; right: 12px; }
+  .pos { position: absolute; top: 12px; inset-inline-end: 12px; }
   .body { padding-top: 16px; }
   h3 { font-size: 24px; }
   .addr { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); margin-top: 6px; }

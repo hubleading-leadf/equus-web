@@ -2,3 +2,12 @@ name: Batumi
 order: 1
 tagline: ''
 image: /images/destinations/batumi.webp
+i18n:
+  es:
+    name: Batumi
+  de:
+    name: Batumi
+  zh:
+    name: 巴统
+  ar:
+    name: باتومي

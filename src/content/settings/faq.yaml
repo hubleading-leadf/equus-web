@@ -1,13 +1,91 @@
 items:
-  - q: How do I schedule a property viewing?
-    a: Scheduling a viewing is simple. Contact our team through the website, and we'll arrange a convenient time for you to tour the property and answer any questions you may have.
-  - q: Do you help with both buying and selling properties?
-    a: Yes. We work with buyers, sellers, and investors, providing personalized guidance throughout every stage of the real estate process.
-  - q: How do you determine the value of my property?
-    a: We evaluate your property's location, condition, recent market activity, and comparable sales to provide an accurate and competitive valuation.
-  - q: What types of properties do you specialize in?
-    a: We specialize in luxury residences, waterfront homes, investment properties, new developments, and other premium real estate opportunities.
-  - q: How long does it typically take to sell a property?
-    a: The timeline varies depending on market conditions, pricing strategy, and property demand. Our goal is to maximize value while achieving a timely and successful sale.
-  - q: Why should I work with Equus Royal Collection?
-    a: Our approach combines local expertise, strategic marketing, personalized service, and a commitment to delivering exceptional results for every client.
+- q: How do I schedule a property viewing?
+  a: Scheduling a viewing is simple. Contact our team through the website, and we'll arrange a convenient time for you to tour the property and answer any questions you may have.
+  i18n:
+    es:
+      q: ¿Cómo puedo concertar una visita?
+      a: Es muy sencillo. Contacta con nuestro equipo a través de la web y organizaremos una visita en el momento que mejor te venga, resolviendo todas tus dudas.
+    de:
+      q: Wie vereinbare ich eine Besichtigung?
+      a: 'Ganz einfach: Kontaktieren Sie unser Team über die Website, und wir vereinbaren einen passenden Termin für die Besichtigung und beantworten Ihre Fragen.'
+    zh:
+      q: 如何预约看房？
+      a: 非常简单。通过网站联系我们的团队，我们会为您安排方便的看房时间，并解答您的所有问题。
+    ar:
+      q: كيف أحجز موعدًا لمعاينة عقار؟
+      a: الأمر بسيط. تواصل مع فريقنا عبر الموقع وسنرتب موعدًا مناسبًا لك لزيارة العقار والإجابة عن جميع أسئلتك.
+- q: Do you help with both buying and selling properties?
+  a: Yes. We work with buyers, sellers, and investors, providing personalized guidance throughout every stage of the real estate process.
+  i18n:
+    es:
+      q: ¿Ayudáis tanto a comprar como a vender?
+      a: Sí. Trabajamos con compradores, vendedores e inversores, con asesoramiento personalizado en cada etapa del proceso.
+    de:
+      q: Unterstützen Sie beim Kauf und Verkauf?
+      a: Ja. Wir arbeiten mit Käufern, Verkäufern und Investoren und beraten Sie persönlich in jeder Phase.
+    zh:
+      q: 你们同时提供买房和卖房服务吗？
+      a: 是的。我们为买家、卖家和投资者提供服务，在每个阶段给予个性化的指导。
+    ar:
+      q: هل تساعدون في الشراء والبيع معًا؟
+      a: نعم. نعمل مع المشترين والبائعين والمستثمرين ونقدم إرشادًا شخصيًا في كل مرحلة.
+- q: How do you determine the value of my property?
+  a: We evaluate your property's location, condition, recent market activity, and comparable sales to provide an accurate and competitive valuation.
+  i18n:
+    es:
+      q: ¿Cómo calculáis el valor de mi propiedad?
+      a: Analizamos la ubicación, el estado, la evolución reciente del mercado y las ventas comparables para ofrecer una valoración precisa y competitiva.
+    de:
+      q: Wie ermitteln Sie den Wert meiner Immobilie?
+      a: Wir bewerten Lage, Zustand, aktuelle Marktentwicklung und Vergleichsverkäufe, um eine genaue und wettbewerbsfähige Bewertung zu erstellen.
+    zh:
+      q: 你们如何评估我的房产价值？
+      a: 我们综合考虑位置、房况、近期市场动态和可比成交，为您提供准确且具竞争力的估价。
+    ar:
+      q: كيف تحددون قيمة عقاري؟
+      a: نقيّم الموقع والحالة ونشاط السوق الأخير والمبيعات المماثلة لتقديم تقييم دقيق وتنافسي.
+- q: What types of properties do you specialize in?
+  a: We specialize in luxury residences, waterfront homes, investment properties, new developments, and other premium real estate opportunities.
+  i18n:
+    es:
+      q: ¿En qué tipo de propiedades estáis especializados?
+      a: En residencias de lujo, viviendas frente al mar, propiedades de inversión, obra nueva y otras oportunidades inmobiliarias premium.
+    de:
+      q: Auf welche Immobilien sind Sie spezialisiert?
+      a: Auf Luxusresidenzen, Immobilien am Wasser, Anlageobjekte, Neubauprojekte und weitere Premium-Immobilien.
+    zh:
+      q: 你们专注于哪些类型的房产？
+      a: 我们专注于豪华住宅、海滨房产、投资型房产、新开发项目及其他高端地产机会。
+    ar:
+      q: ما أنواع العقارات التي تتخصصون فيها؟
+      a: نتخصص في المساكن الفاخرة والعقارات المطلة على الماء والعقارات الاستثمارية والمشاريع الجديدة وغيرها من الفرص المميزة.
+- q: How long does it typically take to sell a property?
+  a: The timeline varies depending on market conditions, pricing strategy, and property demand. Our goal is to maximize value while achieving a timely and successful sale.
+  i18n:
+    es:
+      q: ¿Cuánto se tarda normalmente en vender una propiedad?
+      a: Depende del mercado, de la estrategia de precio y de la demanda. Nuestro objetivo es maximizar el valor y cerrar la venta en un plazo razonable.
+    de:
+      q: Wie lange dauert ein Verkauf in der Regel?
+      a: Das hängt von Markt, Preisstrategie und Nachfrage ab. Unser Ziel ist der bestmögliche Preis in einem angemessenen Zeitraum.
+    zh:
+      q: 出售一处房产通常需要多长时间？
+      a: 时间取决于市场状况、定价策略和需求。我们的目标是在合理的时间内实现价值最大化。
+    ar:
+      q: كم يستغرق بيع العقار عادةً؟
+      a: يختلف ذلك حسب ظروف السوق واستراتيجية التسعير والطلب. هدفنا تحقيق أعلى قيمة خلال مدة معقولة.
+- q: Why should I work with Equus Royal Collection?
+  a: Our approach combines local expertise, strategic marketing, personalized service, and a commitment to delivering exceptional results for every client.
+  i18n:
+    es:
+      q: ¿Por qué trabajar con Equus Royal Collection?
+      a: Combinamos conocimiento local, marketing estratégico, atención personal y el compromiso de lograr resultados excepcionales para cada cliente.
+    de:
+      q: Warum mit Equus Royal Collection arbeiten?
+      a: Wir verbinden lokale Expertise, strategisches Marketing, persönlichen Service und den Anspruch auf außergewöhnliche Ergebnisse für jeden Kunden.
+    zh:
+      q: 为什么选择 Equus Royal Collection？
+      a: 我们将本地专业知识、策略性营销、个性化服务与为每位客户创造卓越成果的承诺相结合。
+    ar:
+      q: لماذا تتعامل مع Equus Royal Collection؟
+      a: نجمع بين الخبرة المحلية والتسويق الاستراتيجي والخدمة الشخصية والالتزام بتحقيق نتائج استثنائية لكل عميل.

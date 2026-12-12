@@ -4,3 +4,16 @@ badge: Founder & CEO
 role: Luxury Specialist
 photo: /images/team/esteban-moreno.webp
 visible: true
+i18n:
+  es:
+    badge: Fundador y CEO
+    role: Especialista en lujo
+  de:
+    badge: Gründer & CEO
+    role: Luxusspezialist
+  zh:
+    badge: 创始人兼首席执行官
+    role: 豪宅专家
+  ar:
+    badge: المؤسس والرئيس التنفيذي
+    role: متخصص في العقارات الفاخرة
