@@ -1,8 +1,8 @@
 items:
-  - title: Mediterranean views
-    video: /video/sea.mp4
-    poster: null
-    link: ''
+  - title: Villa tour in Mallorca
+    video: /video/reels/mallorca-villa-tour.mp4
+    poster: /images/reels/mallorca-villa-tour.jpg
+    link: /collection/santa-ponca-house
   - title: Santa Ponça House
     video: /video/santa-ponca-house.mp4
     poster: /images/properties/santa-ponca-house/01-exterior.webp
