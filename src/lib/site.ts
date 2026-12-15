@@ -37,3 +37,18 @@ export async function getTeam() {
   return (await getCollection('team', ({ data }) => data.visible)).sort((a, b) => a.data.order - b.data.order);
 }
 export const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+
+// Simple search groups used by the search bars.
+// op: what the client wants to do (buy / rent / invest). kind: house / flat / yacht.
+export function listingOp(d: { status: string; category: string }): string {
+  if (d.category === 'investment' || d.status === 'investment') return 'invest';
+  if (d.status === 'for-rent') return 'rent';
+  if (d.status === 'for-sale') return 'buy';
+  return '';
+}
+export function listingKind(d: { category: string; propertyType?: string | null }): string {
+  if (d.category === 'yacht') return 'yacht';
+  return /apart|flat|penthouse|loft|condo|studio|piso|duplex/i.test(d.propertyType ?? '') ? 'flat' : 'house';
+}
+export const OPS = ['buy', 'rent', 'invest'] as const;
+export const KINDS = ['house', 'yacht', 'flat'] as const;
