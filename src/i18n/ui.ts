@@ -477,7 +477,6 @@ for (const [l, d] of Object.entries(extra)) Object.assign(dictionaries[l] as Rec
 // Text in [brackets] is a placeholder waiting for real data.
 const copy: Record<string, Record<string, string>> = {
   en: {
-    'home.hero': 'Exceptional homes and yachts, chosen one by one.',
     'home.valuesEyebrow': 'Noble in character. Precise in every detail.',
     'home.v1': '<em>Equus</em> is Latin for horse: <strong>noble, loyal and quick to read the terrain</strong>.',
     'home.v2': 'That is how we work. We know the market, we say what we think, and we stay with you <strong>from the first viewing to the keys</strong>.',
@@ -506,7 +505,6 @@ const copy: Record<string, Record<string, string>> = {
     'sell.freeValuation': 'Request a private valuation', 'sell.valTitle': 'What is your home worth today?', 'sell.valSubmit': 'Request a private valuation',
   },
   es: {
-    'home.hero': 'Casas y yates excepcionales, elegidos uno a uno.',
     'home.valuesEyebrow': 'Nobles por carácter. Precisos en cada detalle.',
     'home.v1': '<em>Equus</em> es "caballo" en latín: <strong>noble, leal y rápido leyendo el terreno</strong>.',
     'home.v2': 'Así trabajamos. Conocemos el mercado, decimos lo que pensamos y te acompañamos <strong>desde la primera visita hasta la entrega de llaves</strong>.',
@@ -535,7 +533,6 @@ const copy: Record<string, Record<string, string>> = {
     'sell.freeValuation': 'Solicitar valoración privada', 'sell.valTitle': '¿Cuánto vale hoy tu casa?', 'sell.valSubmit': 'Solicitar valoración privada',
   },
   de: {
-    'home.hero': 'Außergewöhnliche Häuser und Yachten, einzeln ausgewählt.',
     'home.valuesEyebrow': 'Edel im Charakter. Präzise in jedem Detail.',
     'home.v1': '<em>Equus</em> ist Latein für Pferd: <strong>edel, treu und schnell darin, das Gelände zu lesen</strong>.',
     'home.v2': 'So arbeiten wir. Wir kennen den Markt, sagen offen, was wir denken, und begleiten Sie <strong>von der ersten Besichtigung bis zur Schlüsselübergabe</strong>.',
@@ -564,7 +561,6 @@ const copy: Record<string, Record<string, string>> = {
     'sell.freeValuation': 'Private Bewertung anfragen', 'sell.valTitle': 'Was ist Ihr Haus heute wert?', 'sell.valSubmit': 'Private Bewertung anfragen',
   },
   zh: {
-    'home.hero': '非凡的房产与游艇，逐一甄选。',
     'home.valuesEyebrow': '品格高贵，细节精准。',
     'home.v1': '<em>Equus</em> 在拉丁语中意为"马"：<strong>高贵、忠诚，善于洞察地形</strong>。',
     'home.v2': '这就是我们的工作方式。我们了解市场，直言不讳，<strong>从第一次看房到交付钥匙</strong>全程陪伴您。',
@@ -593,7 +589,6 @@ const copy: Record<string, Record<string, string>> = {
     'sell.freeValuation': '申请私人估价', 'sell.valTitle': '您的房产现在值多少？', 'sell.valSubmit': '申请私人估价',
   },
   ar: {
-    'home.hero': 'منازل ويخوت استثنائية، نختارها واحدًا تلو الآخر.',
     'home.valuesEyebrow': 'نبلاء في الطبع. دقيقون في كل تفصيل.',
     'home.v1': '<em>Equus</em> تعني "الحصان" باللاتينية: <strong>نبيل، وفيّ، وسريع في قراءة الأرض</strong>.',
     'home.v2': 'هكذا نعمل. نعرف السوق، ونقول ما نفكر فيه بصراحة، ونرافقك <strong>من أول معاينة حتى تسليم المفاتيح</strong>.',
