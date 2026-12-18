@@ -71,6 +71,12 @@ const nav = [
     .nav { order: 3; flex-basis: 100%; flex-wrap: wrap; overflow: visible; mask-image: none !important; column-gap: 14px; row-gap: 6px; padding: 6px 0 12px; }
   }
   .nav { align-items: center; }
+  /* Centre logo, menu and language as one group in the black bar */
+  @media (min-width: 861px) {
+    .bar { justify-content: center; }
+    .right { margin-inline-start: 8px; }
+  }
+  @media (max-width: 560px) { .nav { justify-content: center; } }
 </style>
 
 <script>

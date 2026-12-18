@@ -115,10 +115,11 @@ const services = [
 <style>
   .hero { position: relative; height: 100svh; min-height: 680px; overflow: hidden; background: #000; color: #fff; }
   .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.55), rgba(0,0,0,.28) 50%, rgba(0,0,0,.35)); }
-  .hero-inner { position: relative; z-index: 1; height: 100%; display: grid; align-content: center; justify-items: center; gap: 20px; padding: 76px var(--pad) 0; text-align: center; }
-  .hero-title { font-size: clamp(22px, 2.4vw, 32px); font-weight: 400; letter-spacing: .01em; opacity: .95; }
-  .hero-head { display: flex; flex-direction: column; align-items: center; gap: 16px; width: min(820px, 100%); text-align: center; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.6), rgba(0,0,0,0) 45%, rgba(0,0,0,.35)); }
+  .hero-inner { position: relative; z-index: 1; height: 100%; display: grid; align-content: end; justify-items: center; gap: 20px; padding: 0 var(--pad) 56px; text-align: center; }
+  .hero-title { font-size: clamp(18px, 1.7vw, 23px); font-weight: 400; letter-spacing: .01em; opacity: .95; }
+  .hero-head { display: flex; align-items: center; justify-content: space-between; gap: 16px 20px; flex-wrap: nowrap; width: min(820px, 100%); text-align: start; }
+  @media (max-width: 700px) { .hero-head { flex-wrap: wrap; } }
   .hero-sell { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #000; padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .2s, transform .2s, box-shadow .2s; }
   .hero-sell:hover { background: #ececec; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
   .hero-sell :global(svg) { transition: transform .2s; }
